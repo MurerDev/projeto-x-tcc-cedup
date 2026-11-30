@@ -109,7 +109,37 @@ code{background:#eef6ff;border:1px solid var(--line);border-radius:6px;padding:1
 .btn-light{font-size:.95rem}
 .small{color:#8fa0c0;font-size:.8rem;margin-top:6px}
 /* joguinho */
-/* fases do questionário */
+/* simulados profissionais */
+.sim-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.sim-stats div{background:#fff;border:1.5px solid var(--navy);border-radius:14px;padding:14px;text-align:center;box-shadow:var(--glow)}
+.sim-stats b{display:block;font-size:1.6rem;font-weight:900;color:var(--blue-dark);line-height:1}
+.sim-stats span{font-size:.72rem;color:var(--muted)}
+.sim-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+.sim-card{background:#fff;border:1.5px solid var(--navy);border-radius:16px;overflow:hidden;box-shadow:var(--glow);cursor:pointer;transition:.2s;display:flex;flex-direction:column}
+.sim-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(46,163,242,.3)}
+.sim-card-top{background:var(--navy);color:#fff;padding:16px}
+.sim-card-top .sim-ico{font-size:1.6rem;display:block;margin-bottom:6px}
+.sim-card-top h3{font-size:1rem;line-height:1.25;margin:0}
+.sim-card-body{padding:14px;flex:1;display:flex;flex-direction:column;gap:8px}
+.sim-card-body p{font-size:.8rem;color:var(--muted);margin:0;flex:1}
+.sim-card-body small{font-size:.7rem;color:var(--blue-dark);font-weight:800}
+.sim-card-btn{border:1.5px solid var(--navy);background:#fff;border-radius:10px;padding:10px;font-weight:900;cursor:pointer;font-size:.8rem;text-align:center}
+.sim-card:hover .sim-card-btn{background:var(--blue);color:#fff;border-color:var(--blue)}
+.sim-play-head{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--navy);border-radius:16px 16px 0 0;padding:16px 18px;border-bottom:none}
+.sim-play-head h3{margin:2px 0 0;font-size:1.05rem}
+.sim-pontos{background:var(--navy);color:#fff;border-radius:999px;padding:8px 14px;font-weight:900;font-size:.85rem}
+.sim-pontos span{color:#4ade80}
+.sim-progresso{background:#fff;border:1.5px solid var(--navy);border-radius:0 0 16px 16px;padding:12px 18px;margin-bottom:14px}
+.sim-barra{height:8px;background:#e8eef7;border-radius:999px;overflow:hidden;margin-bottom:6px}
+.sim-barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--accent));border-radius:999px;transition:.3s}
+.sim-progresso span{font-size:.72rem;color:var(--muted);font-weight:800}
+#simBox .q{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px;margin:0}
+#simBox .q h4{font-size:1rem;margin-bottom:12px}
+#simBox .q label{font-size:.9rem;padding:11px 13px}
+#simBox .q label span{flex:1}
+#simBox .panel{border-radius:16px}
+#simBox .res-card{grid-template-columns:1fr auto}
+@media(max-width:900px){.sim-stats,.sim-cards{grid-template-columns:1fr}}
 .fases-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .fase-card{background:#fff;border:1.5px solid var(--navy);border-radius:16px;padding:18px;box-shadow:var(--glow);cursor:pointer;position:relative;transition:.2s}
 .fase-card:hover{transform:translateY(-3px)}

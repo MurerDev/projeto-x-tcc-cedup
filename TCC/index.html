@@ -19,9 +19,9 @@
     <a href="#" class="brand" id="btnHome"><img src="logo.png" alt="Projeto X" class="brand-logo" /><span class="brand-name"><b>Projeto X</b><span>ORIENTAÇÃO PROFISSIONAL</span></span></a>
     <nav class="menu" id="menu">
       <a href="#" data-go="inicio" class="active">01 INÍCIO</a>
-      <a href="#" data-go="jogo">02 JOGUINHO</a>
+      <a href="#" data-go="jogo">02 QUESTIONÁRIOS</a>
       <a href="#" data-go="areas">03 ÁREAS</a>
-      <a href="#" data-go="simulado">04 SIMULADO</a>
+      <a href="#" data-go="simulado">04 SIMULADOS</a>
       <a href="#" data-go="materiais">05 MATERIAIS</a>
       <a href="#" data-go="sobre">06 SOBRE</a>
     </nav>
@@ -97,7 +97,7 @@
 <!-- ============ JOGUINHO ============ -->
 <section class="view" data-view="jogo">
   <div class="container sec">
-    <div class="sec-head"><span class="sec-num">JOGUINHO</span><h2>Etapas do questionário</h2><p id="quizStatus">PROGRESSO SALVO NO BANCO</p></div>
+    <div class="sec-head"><h2>Etapas do questionário</h2><p id="quizStatus">PROGRESSO SALVO NO BANCO</p></div>
 
     <!-- Seleção de fases: a primeira sempre livre, as próximas com cadeado -->
     <div id="fasesBox" class="fases-grid"></div>
@@ -114,9 +114,9 @@
       </div>
       <div class="game-footer no-print">
         <button class="btn-ghost" id="btnVoltarFases">Voltar às etapas</button>
-        <button class="btn-ghost" id="btnVoltarTopo">Voltar pergunta</button>
-        <button class="btn-primary" id="btnProximoTopo">Próxima</button>
+        <button class="btn-primary" id="btnProximoTopo">Próxima pergunta</button>
       </div>
+      <button class="btn-ghost dark" id="btnVoltarTopo" style="display:block;margin:8px auto 0">Voltar uma pergunta</button>
       <p class="form-hint">O progresso salva sozinho. Pode sair e voltar depois que continua de onde parou.</p>
     </div>
   </div>
@@ -149,11 +149,38 @@
   <div class="container sec"><div class="sec-head"><span class="sec-num">03</span><h2>Todas as áreas</h2><p>12 FICHAS</p></div><div id="areasFull" class="areas-grid"></div></div>
 </section>
 
-<!-- ============ SIMULADO ============ -->
+<!-- ============ SIMULADOS ============ -->
 <section class="view" data-view="simulado">
-  <div class="container narrow sec"><div class="sec-head"><span class="sec-num">04</span><h2>Simulados de processo seletivo</h2><p>RF32–RF41</p></div>
-    <p class="sec-sub">Módulo geral + conteúdo da sua área. Só múltipla escolha, sem cronômetro. Gabarito com explicação no fim.</p>
-    <div class="row3" id="simList"></div><div id="simBox" style="margin-top:12px"></div></div>
+  <div class="container sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Simulados de processo seletivo</h2><p>PREPARAÇÃO PROFISSIONAL</p></div>
+
+    <div id="simIntro">
+      <p class="sec-sub">Escolha um simulado para treinar. Cada um reproduz situações de uma seleção real. Ao final, você recebe o gabarito com a explicação de cada resposta.</p>
+      <div class="sim-stats">
+        <div><b>03</b><span>simulados disponíveis</span></div>
+        <div><b>15</b><span>questões por simulado</span></div>
+        <div><b>0</b><span>tempo limite — sem pressão</span></div>
+      </div>
+      <div id="simList" class="sim-cards"></div>
+    </div>
+
+    <div id="simPlay" hidden>
+      <div class="sim-play-head">
+        <div><span class="mono" id="simModulo">SIMULADO</span><h3 id="simTitulo">Simulado</h3></div>
+        <div class="sim-pontos"><span id="simAcertos">0</span> acertos</div>
+      </div>
+      <div class="sim-progresso">
+        <div class="sim-barra"><i id="simBarra"></i></div>
+        <span id="simContador">Questão 1 de 15</span>
+      </div>
+      <div id="simBox"></div>
+      <div class="game-footer no-print" id="simFooter">
+        <button class="btn-ghost" id="simSair">Sair do simulado</button>
+        <button class="btn-ghost" id="simVoltar">Voltar questão</button>
+        <button class="btn-primary" id="simProximaTopo">Próxima questão</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ MATERIAIS ============ -->

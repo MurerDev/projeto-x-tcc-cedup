@@ -245,23 +245,48 @@ function drawChart(scores){const cv=$('#chartCanvas');if(!cv||!scores)return;con
 
 /* ---------------- Simulado ---------------- */
 let S={key:null,idx:0,ans:{}};
+const SIM_ICONS={generico:'📋',tec:'💻',saude:'🩺'};
 function renderSimList(){
-  const m=me();const auto=(()=>{const r=DB.read('px_lastResult',null);const top=r?.rank?.[0]?.[0];if(top==='A01')return 'tec';if(top==='A03')return 'saude';return 'generico'})();
-  $('#simList').innerHTML=Object.entries(SIMULADOS).map(([k,s])=>`<div class="sim-opt" data-sim="${k}"><strong>${s.titulo}</strong><p class="form-hint">${s.questoes.length} questões · ${k===auto?'⭐ recomendado':'conteúdo '+(k==='generico'?'geral':'da área')}</p><p class="form-hint">${s.etapas.join(' → ')}</p></div>`).join('');
-  $('#simBox').innerHTML=`<div class="panel"><strong>Como funciona:</strong> só a etapa interativa tem perguntas (múltipla escolha, sem tempo). No fim: gabarito com explicação e resumo. Histórico: 5 tentativas.</div>`;
+  const auto=(()=>{const r=DB.read('px_lastResult',null);const top=r?.rank?.[0]?.[0];if(top==='A01')return 'tec';if(top==='A03')return 'saude';return 'generico'})();
+  $('#simIntro').hidden=false;$('#simPlay').hidden=true;
+  $('#simList').innerHTML=Object.entries(SIMULADOS).map(([k,s])=>`<div class="sim-card" data-sim="${k}">
+    <div class="sim-card-top"><span class="sim-ico">${SIM_ICONS[k]||'📋'}</span><h3>${s.titulo}</h3></div>
+    <div class="sim-card-body">
+      <p>${s.questoes.length} questões de múltipla escolha. Gabarito comentado ao final.</p>
+      <small>${k===auto?'RECOMENDADO PARA VOCÊ':(k==='generico'?'CONTEÚDO GERAL':'CONTEÚDO DA ÁREA')}</small>
+      <button class="sim-card-btn">Iniciar simulado</button>
+    </div>
+  </div>`).join('');
 }
 document.addEventListener('click',e=>{const s=e.target.closest('[data-sim]');if(s)startSim(s.dataset.sim)});
-function startSim(k){S={key:k,idx:0,ans:{}};renderSimQ()}
-function renderSimQ(){const sim=SIMULADOS[S.key];const q=sim.questoes[S.idx];$('#simBox').innerHTML=`<p class="etapas">Questão ${S.idx+1}/${sim.questoes.length} · ${sim.titulo}</p><div class="progress"><div class="progress-fill" style="width:${Math.round(S.idx/sim.questoes.length*100)}%"></div></div><div class="q"><h4>${q.q}</h4>${q.o.map((o,i)=>`<label class="${S.ans[S.idx]===i?'sel':''}"><input type="radio" name="sq" value="${i}" ${S.ans[S.idx]===i?'checked':''}/> ${o}</label>`).join('')}</div><div class="card-nav"><button class="btn-ghost dark" id="simBack">← Voltar</button><button class="btn-primary" id="simNext">${S.idx===sim.questoes.length-1?'Ver gabarito':'Próxima →'}</button></div>`;
+function startSim(k){S={key:k,idx:0,ans:{}};$('#simIntro').hidden=true;$('#simPlay').hidden=false;$('#simFooter').hidden=false;renderSimQ()}
+function renderSimQ(){
+  const sim=SIMULADOS[S.key],q=sim.questoes[S.idx];
+  const acertos=sim.questoes.slice(0,S.idx).filter((x,i)=>S.ans[i]===x.c).length;
+  $('#simModulo').textContent='SIMULADO '+(S.key==='tec'?'DE TECNOLOGIA':S.key==='saude'?'DE SAÚDE':'GERAL');
+  $('#simTitulo').textContent=sim.titulo;
+  $('#simAcertos').textContent=acertos;
+  $('#simContador').textContent=`Questão ${S.idx+1} de ${sim.questoes.length}`;
+  $('#simBarra').style.width=Math.round((S.idx/sim.questoes.length)*100)+'%';
+  $('#simBox').innerHTML=`<div class="q"><h4>${q.q}</h4>${q.o.map((o,i)=>`<label class="${S.ans[S.idx]===i?'sel':''}"><input type="radio" name="sq" value="${i}" ${S.ans[S.idx]===i?'checked':''}/> ${o}</label>`).join('')}</div>
+  <div class="card-nav" style="margin-top:14px"><button class="btn-ghost dark" id="simBack">Voltar questão</button><button class="btn-primary" id="simNext">${S.idx===sim.questoes.length-1?'Ver gabarito':'Próxima questão'}</button></div>`;
   $$('#simBox input').forEach(r=>r.onchange=()=>{S.ans[S.idx]=parseInt(r.value);$$('#simBox label').forEach(l=>l.classList.remove('sel'));r.closest('label').classList.add('sel')});
   $('#simBack').onclick=()=>{if(S.idx>0){S.idx--;renderSimQ()}};
   $('#simNext').onclick=()=>{if(S.ans[S.idx]===undefined)return toast('Escolha uma alternativa');if(S.idx<sim.questoes.length-1){S.idx++;renderSimQ()}else finishSim()};
 }
+document.addEventListener('click',e=>{
+  if(e.target.id==='simProximaTopo'){const b=$('#simNext');if(b)b.click()}
+  if(e.target.id==='simVoltar'){const b=$('#simBack');if(b)b.click()}
+  if(e.target.id==='simSair'){renderSimList()}
+});
 async function finishSim(){
   const sim=SIMULADOS[S.key];let ac=0;const det=sim.questoes.map((q,i)=>{const ok=S.ans[i]===q.c;if(ok)ac++;return{...q,got:S.ans[i],ok}});
   const pct=Math.round(ac/sim.questoes.length*100);
   if(me()){try{if(apiOnline)await api('/api/simulado',{method:'POST',body:JSON.stringify({modulo:S.key,acertos:ac,total:sim.questoes.length})});else{const arr=DB.read('px_sims',[]);arr.unshift({data:new Date().toISOString(),mod:S.key,acertos:ac,total:sim.questoes.length,pct});DB.write('px_sims',arr.slice(0,5))}}catch(e){}}
-  $('#simBox').innerHTML=`<div class="panel"><h3>Resultado: ${ac}/${sim.questoes.length} (${pct}%)</h3><p>${pct>=70?'Mandou bem! Revise os erros.':pct>=40?'Leia as explicações e tente de novo.':'Releia o material e refaça.'}</p><p class="form-hint">O simulado não muda sua trilha — é treino.</p><div class="row2"><button class="btn-ghost dark" onclick="renderSimList()">Outro simulado</button><button class="btn-primary" data-go="materiais">Ver materiais →</button></div></div>`+det.map((d,i)=>`<div class="q ${d.ok?'correct':'wrong'}"><h4>${i+1}. ${d.q}</h4><p>Você: ${d.o[d.got]??'—'} ${d.ok?'✅':'❌'} · Certa: ${d.o[d.c]}</p><p class="form-hint">💡 ${d.e}</p></div>`).join('');
+  $('#simFooter').hidden=true;
+  $('#simBarra').style.width='100%';
+  $('#simContador').textContent='Simulado concluído';
+  $('#simBox').innerHTML=`<div class="panel"><h3>Resultado: ${ac} de ${sim.questoes.length} — ${pct}%</h3><p>${pct>=70?'Bom resultado. Revise as questões que errou.':pct>=40?'Leia as explicações e tente de novo.':'Releia o material e refaça quando quiser.'}</p><p class="form-hint">O simulado não muda sua trilha — é treino.</p><div class="row2"><button class="btn-ghost dark" onclick="renderSimList()">Outro simulado</button><button class="btn-primary" data-go="materiais">Ver materiais</button></div></div>`+det.map((d,i)=>`<div class="q ${d.ok?'correct':'wrong'}"><h4>${i+1}. ${d.q}</h4><p>Você marcou: ${d.o[d.got]??'—'} ${d.ok?'(certo)':'(errado)'} · Certa: ${d.o[d.c]}</p><p class="form-hint">${d.e}</p></div>`).join('');
 }
 
 /* ---------------- Materiais / histórico ---------------- */
