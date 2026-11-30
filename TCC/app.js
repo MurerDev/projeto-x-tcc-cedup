@@ -268,9 +268,19 @@ function renderSimQ(){
   $('#simAcertos').textContent=acertos;
   $('#simContador').textContent=`Questão ${S.idx+1} de ${sim.questoes.length}`;
   $('#simBarra').style.width=Math.round((S.idx/sim.questoes.length)*100)+'%';
-  $('#simBox').innerHTML=`<div class="q"><h4>${q.q}</h4>${q.o.map((o,i)=>`<label class="${S.ans[S.idx]===i?'sel':''}"><input type="radio" name="sq" value="${i}" ${S.ans[S.idx]===i?'checked':''}/> ${o}</label>`).join('')}</div>
-  <div class="card-nav" style="margin-top:14px"><button class="btn-ghost dark" id="simBack">Voltar questão</button><button class="btn-primary" id="simNext">${S.idx===sim.questoes.length-1?'Ver gabarito':'Próxima questão'}</button></div>`;
-  $$('#simBox input').forEach(r=>r.onchange=()=>{S.ans[S.idx]=parseInt(r.value);$$('#simBox label').forEach(l=>l.classList.remove('sel'));r.closest('label').classList.add('sel')});
+  $('#simBox').innerHTML=`<div class="q"><h4>${q.q}</h4>
+  <div class="sim-opcoes">${q.o.map((o,i)=>`<button type="button" class="sim-opcao ${S.ans[S.idx]===i?'sel':''}" data-op="${i}">
+    <span class="sim-letra">${'ABCD'[i]}</span><span class="sim-texto">${o}</span></button>`).join('')}</div></div>
+  <div class="card-nav" style="margin-top:14px"><button class="btn-ghost dark" id="simBack">Voltar questão</button><button class="btn-primary" id="simNext">${S.idx===sim.questoes.length-1?'Ver gabarito':'Pular questão'}</button></div>`;
+  $$('#simBox .sim-opcao').forEach(b=>b.onclick=()=>{
+    const i=parseInt(b.dataset.op);
+    S.ans[S.idx]=i;
+    $$('#simBox .sim-opcao').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+    toast('Resposta registrada');
+    if(S.idx<sim.questoes.length-1)setTimeout(()=>{S.idx++;renderSimQ()},600);
+    else setTimeout(()=>finishSim(),600);
+  });
   $('#simBack').onclick=()=>{if(S.idx>0){S.idx--;renderSimQ()}};
   $('#simNext').onclick=()=>{if(S.ans[S.idx]===undefined)return toast('Escolha uma alternativa');if(S.idx<sim.questoes.length-1){S.idx++;renderSimQ()}else finishSim()};
 }
