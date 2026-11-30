@@ -324,6 +324,40 @@ function bindAuthForm(){
   const demo=$('#demoBtn');if(demo)demo.onclick=async()=>{try{await login('demo_banca','demo123')}catch{await cadastrar('Demo Banca','demo_banca','demo123','17','Jaragua do Sul/SC')}toast('Logado como demo_banca');go('jogo')};
 }
 
+/* ---------------- Ajudante do site (sem IA externa) ---------------- */
+const HELP_SUG=["Como funciona o questionário?","Como funciona o cadeado?","O que são as áreas?","Fale sobre os simulados","Meus dados estão seguros?","Como continuar de onde parei?"];
+const HELP_REGRAS=[
+ {teste:/cadeado|liberar|liberad|bloque|travad|etapa.*abert|pr[óo]xim.*etapa/,resp:"As etapas do joguinho são liberadas aos poucos. A Etapa 1 (Interesses) já vem aberta. As outras ficam com cadeado até você terminar a etapa anterior. Depois que todas as perguntas de uma etapa são respondidas, ela é concluída e a próxima aparece liberada."},
+ {teste:/continuar|voltou|salv|parei|progresso|sair.*voltar|retom/,resp:"O progresso fica salvo automaticamente. Se você sair e voltar, entre com a sua conta e abra o Joguinho: as etapas concluídas continuam liberadas e as respostas já marcadas continuam lá."},
+ {teste:/simulad|entrevista|curr[íi]culo|reda[çc][aã]o|processo seletivo|treino/,resp:"Temos três simulados: Geral, Tecnologia e Saúde. Cada um tem 15 perguntas de múltipla escolha, sem tempo correndo. No final você vê o gabarito com explicação. Eles servem só para treinar e não mudam o seu resultado das áreas. Na aba Materiais tem um passo a passo de currículo e redação."},
+ {teste:/dado|privacid|lgpd|segur|senha|apagar|excluir| conta/,resp:"Seus dados são privados e só você vê. Pedimos nome, usuário e senha; idade e cidade são opcionais. Não pedimos CPF nem e-mail. A senha fica protegida. Você pode editar seus dados, sair quando quiser e excluir a conta — isso apaga tudo, sem deixar resto."},
+ {teste:/[áa]rea|compat[íi]vel|60|40|trilha|compatib|profiss[ãa]o/,resp:"O sistema olha suas respostas e calcula o quanto cada uma das 12 áreas combina com você. Áreas com 60% ou mais aparecem em destaque; de 40% a 59% ficam no botão 'Ver mais'; abaixo de 40% não aparecem. Ele indica áreas e uma trilha, mas nunca crava uma profissão."},
+ {teste:/question[áa]rio|pergunta|responder|etapas|pilar|interesse|habilidade|compet[êe]ncia|prefer[êe]ncia/,resp:"O questionário tem 4 etapas: Interesses (12 perguntas), Habilidades (10), Competências (8 situações) e Preferências (4, que só desempatam). Você responde uma por vez e o bonequinho anda até a próxima. As respostas viram a compatibilidade das áreas."},
+ {teste:/conta|login|entrar|cadastr|senha|usu[áa]rio|demo/,resp:"Para entrar, use seu usuário e senha. Se não tem conta, clique em CONTA no topo e depois em Cadastrar. Para a apresentação, dá para usar a conta demo_banca com senha demo123. O usuário é único e não pode ter acento ou espaço."},
+ {teste:/c[áa]lculo|pontos|porcent|peso|35|20|como.*calcul/,resp:"A nota de cada área vem de três partes: interesses (35%), habilidades (35%) e competências (20%). As preferências não somam pontos, só desempatam. Cada resposta vale de 0 a 4, e uma resposta pode contar para mais de uma área."},
+ {teste:/ol[áa]|oi|bom dia|boa tarde|boa noite|tudo bem|quem [ée] voc[êe]/,resp:"Olá! Sou o ajudante do Projeto X. Posso falar sobre o questionário, as etapas, as áreas, os simulados, seus dados e a conta. O que você quer saber?"}
+];
+const HELP_FORA="Posso falar só sobre o Projeto X: questionário, etapas, áreas, simulados, materiais, conta e privacidade. Pergunte algo sobre o site. 🙂";
+function helpAdd(texto,quem){
+  const d=document.createElement('div');d.className='help-msg '+quem;d.textContent=texto;$('#helpMsgs').appendChild(d);
+  $('#helpMsgs').scrollTop=$('#helpMsgs').scrollHeight;
+}
+function helpResponder(txt){
+  const t=txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const r=HELP_REGRAS.find(x=>x.teste.test(t));
+  helpAdd(r?r.resp:HELP_FORA,'bot');
+}
+function initHelp(){
+  const fab=$('#helpFab'),panel=$('#helpPanel');if(!fab||!panel)return;
+  fab.onclick=()=>{panel.hidden=!panel.hidden;fab.classList.remove('pulso');if(!panel.hidden)setTimeout(()=>$('#helpText').focus(),50)};
+  $('#helpClose').onclick=()=>{panel.hidden=true};
+  $('#helpForm').onsubmit=e=>{e.preventDefault();const v=$('#helpText').value.trim();if(!v)return;helpAdd(v,'user');$('#helpText').value='';const typing=document.createElement('div');typing.className='help-msg bot help-typing';typing.textContent='pensando...';$('#helpMsgs').appendChild(typing);$('#helpMsgs').scrollTop=$('#helpMsgs').scrollHeight;setTimeout(()=>{typing.remove();helpResponder(v)},500)};
+  $('#helpSug').innerHTML=HELP_SUG.map(s=>`<button type="button">${s}</button>`).join('');
+  $$('#helpSug button').forEach(b=>b.onclick=()=>{$('#helpText').value=b.textContent;$('#helpForm').requestSubmit()});
+  helpAdd('Olá! Sou o ajudante treinado para tirar dúvidas sobre o Projeto X. Escolha uma sugestão ou escreva sua pergunta.','bot');
+  setTimeout(()=>fab.classList.add('pulso'),2500);
+}
+
 /* ---------------- util / init ---------------- */
 document.addEventListener('click',e=>{if(e.target.id==='btnPrint')window.print();if(e.target.id==='btnExport'){const r=DB.read('px_lastResult',null);if(!r)return toast('Sem resultado');const blob=new Blob([JSON.stringify(r,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='projeto-x-resultado.json';a.click()}});
 document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const map={'1':'inicio','2':'jogo','3':'areas','4':'simulado','5':'materiais'};if(map[e.key])go(map[e.key])});
@@ -333,5 +367,6 @@ document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target
   if(token){try{if(apiOnline){const m=await api('/api/auth/me');apiOnlineUser=m}}catch{}}
   renderAreasPreview();
   bindAuthForm();
+  initHelp();
   go('inicio');
 })();
