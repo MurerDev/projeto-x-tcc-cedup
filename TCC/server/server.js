@@ -26,8 +26,14 @@ let pgPool = null;
 if (DATABASE_URL) {
   try {
     const { Pool } = require('pg');
-    pgPool = new Pool({ connectionString: DATABASE_URL });
-    console.log('[db] PostgreSQL conectado');
+    // Supabase exige SSL. Detecta pela URL ou pela variável de ambiente.
+    const éSupabase = /supabase/i.test(DATABASE_URL) || process.env.DB_PROVIDER === 'supabase';
+    pgPool = new Pool({
+      connectionString: DATABASE_URL,
+      ssl: éSupabase ? { rejectUnauthorized: false } : undefined,
+      max: 5
+    });
+    console.log('[db] PostgreSQL conectado' + (éSupabase ? ' (Supabase)' : ''));
   } catch (e) { console.warn('[db] pg não disponível, usando arquivo:', e.message); pgPool = null; }
 }
 
