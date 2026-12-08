@@ -1,5 +1,4 @@
-/* Projeto X — TCC CEDUP 2026 · dados.js
- * 12 áreas (item 12), pesos RF14, thresholds RF25-27, simulados RF32-41, materiais RF43 */
+/* Projeto X — TCC CEDUP 2026 · dados.js (revisado conforme relatório de erros) */
 
 const AREAS = [
 {cod:"A01",nome:"Tecnologia da Informação",icone:"💻",tags:["individual","dinamico","logica"],desc:"Projetam, desenvolvem e protegem sistemas, softwares, redes e dados.",comp:["raciocínio lógico","programação","análise de dados","resolução de problemas"],perfil:"Curioso, analítico e persistente. Gosta de automatizar e aprender tecnologia nova.",carreiras:["Desenvolvedor de Software","Analista de Dados","Cibersegurança","Suporte Técnico","Dev QA"],form:["Curso básico de informática / lógica","Técnico em Informática","Graduação: ADS, CC, SI"],links:[["Curso em Vídeo — grátis","https://www.cursoemvideo.com/"],["SENAI SC","https://www.sc.senai.br/"]]},
@@ -18,102 +17,130 @@ const AREAS = [
 
 const PESOS = {interesse:0.35, habilidade:0.35, competencia:0.20};
 
+/* Alternativas humanizadas das etapas 1 e 2 */
+const ESC_1=["Não me chama atenção","Acho interessante, mas não é minha praia","Não sei ao certo","Gosto bastante","É o que eu mais gosto de fazer"];
+const ESC_2=["Ainda nunca tive contato","Já vi de longe, mas nunca fiz","Fiz algumas vezes, com ajuda","Já faço com segurança","Faço sempre e até ensino outros"];
+
+/* Etapa 3 reformulada: situações com alternativas coerentes entre si */
 const PERGUNTAS = [
 // ETAPA 1 — INTERESSES (12)
-{id:"i1",etapa:1,txt:"Mexer com computador, app, jogo ou internet me empolga.",alvos:[["A01",3],["A09",1]]},
-{id:"i2",etapa:1,txt:"Montar, desmontar ou entender como máquinas e coisas funcionam.",alvos:[["A02",3],["A01",1]]},
-{id:"i3",etapa:1,txt:"Cuidar de pessoas, ajudar quem está doente ou precisando.",alvos:[["A03",3],["A06",1]]},
-{id:"i4",etapa:1,txt:"Organizar time, vender ideia, liderar grupo ou empreender.",alvos:[["A04",3],["A07",1]]},
-{id:"i5",etapa:1,txt:"Debater justiça, política, sociedade e direitos.",alvos:[["A05",3],["A06",1]]},
-{id:"i6",etapa:1,txt:"Ensinar, explicar e ver o outro aprender.",alvos:[["A06",3],["A03",1]]},
-{id:"i7",etapa:1,txt:"Criar vídeo, texto, post ou campanha que chame atenção.",alvos:[["A07",3],["A08",2]]},
-{id:"i8",etapa:1,txt:"Desenhar, fotografar, decorar ou criar algo bonito.",alvos:[["A08",3],["A07",1]]},
-{id:"i9",etapa:1,txt:"Fazer experimento, pesquisar e descobrir porquês.",alvos:[["A09",3],["A01",1],["A03",1]]},
-{id:"i10",etapa:1,txt:"Lidar com números, dinheiro, planilha e organização financeira.",alvos:[["A10",3],["A04",1]]},
-{id:"i11",etapa:1,txt:"Estar na natureza, plantar, cuidar de animal ou do planeta.",alvos:[["A11",3],["A09",1]]},
-{id:"i12",etapa:1,txt:"Receber gente, cozinhar, viajar ou organizar evento.",alvos:[["A12",3],["A07",1]]},
+{id:"i1",etapa:1,txt:"Quando você abre o computador ou o celular, o que mais chama sua atenção?",alvos:[["A01",3],["A09",1]]},
+{id:"i2",etapa:1,txt:"Você gosta de entender como funcionam as coisas — máquinas, aparelhos, instalações?",alvos:[["A02",3],["A01",1]]},
+{id:"i3",etapa:1,txt:"Cuidar de alguém que está precisando é algo que te move?",alvos:[["A03",3],["A06",1]]},
+{id:"i4",etapa:1,txt:"Organizar um grupo, dividir tarefas e conduzir o trabalho te anima?",alvos:[["A04",3],["A07",1]]},
+{id:"i5",etapa:1,txt:"Você gosta de debate, justiça e conversas sobre como a sociedade funciona?",alvos:[["A05",3],["A06",1]]},
+{id:"i6",etapa:1,txt:"Explicar um assunto até o outro entender te dá satisfação?",alvos:[["A06",3],["A03",1]]},
+{id:"i7",etapa:1,txt:"Criar um post, um vídeo ou uma campanha que chame atenção te empolga?",alvos:[["A07",3],["A08",2]]},
+{id:"i8",etapa:1,txt:"Desenhar, fotografar ou deixar algo visualmente bonito é com você?",alvos:[["A08",3],["A07",1]]},
+{id:"i9",etapa:1,txt:"Fazer experimentos e descobrir o porquê das coisas te interessa?",alvos:[["A09",3],["A01",1],["A03",1]]},
+{id:"i10",etapa:1,txt:"Lidar com números, contas e planilhas é algo que você encara bem?",alvos:[["A10",3],["A04",1]]},
+{id:"i11",etapa:1,txt:"Estar na natureza, plantar ou cuidar de animais te faz bem?",alvos:[["A11",3],["A09",1]]},
+{id:"i12",etapa:1,txt:"Receber pessoas, cozinhar ou organizar um evento te empolga?",alvos:[["A12",3],["A07",1]]},
 // ETAPA 2 — HABILIDADES (10)
-{id:"h1",etapa:2,txt:"Já mexi com programação, robótica, Excel avançado ou editei algo no PC?",alvos:[["A01",3],["A09",1]]},
-{id:"h2",etapa:2,txt:"Já montei móvel, fiz manutenção, solda, elétrica ou projeto técnico?",alvos:[["A02",3]]},
-{id:"h3",etapa:2,txt:"Já cuidei de alguém, fiz primeiros socorros, curso de saúde ou voluntariado?",alvos:[["A03",3]]},
-{id:"h4",etapa:2,txt:"Já liderei grupo, vendi algo, organizei grana ou evento?",alvos:[["A04",3],["A10",1]]},
-{id:"h5",etapa:2,txt:"Escrevo bem, argumento bem, já participei de debate, júri simulado ou grêmio?",alvos:[["A05",3],["A07",1]]},
-{id:"h6",etapa:2,txt:"Já ensinei alguém, dei reforço, monitoria ou expliquei conteúdo?",alvos:[["A06",3]]},
-{id:"h7",etapa:2,txt:"Já criei conteúdo (vídeo, arte, texto) que outras pessoas viram?",alvos:[["A07",2],["A08",3]]},
-{id:"h8",etapa:2,txt:"Sei desenhar, fotografar, usar Canva/Figma/CapCut ou cozinhar bem?",alvos:[["A08",3],["A12",1]]},
-{id:"h9",etapa:2,txt:"Sou bom em matemática, pesquisa, laboratório ou feira de ciências?",alvos:[["A09",3],["A10",1],["A02",1]]},
-{id:"h10",etapa:2,txt:"Sei cuidar de planta/animal, horta, ou entendo do campo/natureza?",alvos:[["A11",3],["A12",1]]},
-// ETAPA 3 — COMPETÊNCIAS (8 situacionais)
-{id:"c1",etapa:3,tipo:"multi",txt:"Na escola, quando o grupo trava, você:",opts:["Organizo e divido tarefas",["A04",3,"A02",1],"Dou ideia diferente que destrava",["A08",3,"A07",2],"Explico com calma até todos entenderem",["A06",3,"A03",1],"Analiso dados e fatos para decidir",["A01",3,"A09",2,"A10",1]]},
-{id:"c2",etapa:3,tipo:"multi",txt:"Sob pressão (prova, entrega), você:",opts:["Mantém calma e cuida do time",["A03",3,"A06",1],"Foca no passo a passo e organiza",["A04",2,"A10",2],"Improvisa de jeito criativo",["A08",3,"A07",2],"Divide o problema em partes lógicas",["A01",3,"A09",2]]},
-{id:"c3",etapa:3,tipo:"multi",txt:"O que as pessoas mais elogiam em você?",opts:["Comunicação",["A07",3,"A06",2],"Criatividade",["A08",3,"A12",1],"Organização",["A04",3,"A10",2],"Cuidado com os outros e com o ambiente",["A03",3,"A11",2]]},
-{id:"c4",etapa:3,tipo:"multi",txt:"Prefere resolver problema como?",opts:["Testando e ajustando na prática",["A02",3,"A11",1],"Pesquisando a fundo",["A09",3,"A03",1],"Conversando e negociando",["A05",3,"A04",1],"Criando algo novo do zero",["A08",3,"A07",1]]},
-{id:"c5",etapa:3,tipo:"multi",txt:"Em um trabalho, seu ponto forte é:",opts:["Liderar e distribuir",["A04",3,"A05",1],"Criar a parte visual",["A08",3,"A07",1],"Cuidar das pessoas",["A03",3,"A06",2],"Cuidar dos números e prazos",["A10",3,"A02",1]]},
-{id:"c6",etapa:3,tipo:"multi",txt:"Se pudesse passar a tarde em uma oficina, seria de:",opts:["Programação e games",["A01",3,"A09",1],"Cozinha, hotel e evento",["A12",3,"A03",1],"Arte, design e foto",["A08",3,"A07",1],"Campo, natureza e laboratório",["A11",3,"A02",1]]},
-{id:"c7",etapa:3,tipo:"multi",txt:"Quando erra, você:",opts:["Assume, ajusta e segue",["A04",2,"A02",2],"Pede ajuda e aprende",["A06",3,"A03",1],"Transforma o erro em ideia nova",["A08",3,"A07",1],"Investiga a causa raiz",["A09",3,"A01",2]]},
-{id:"c8",etapa:3,tipo:"multi",txt:"Em discussão sobre tema social ou ambiental, você:",opts:["Defende com argumentos",["A05",3,"A04",1],"Escuta e media o grupo",["A06",2,"A03",2],"Traz dado e fato",["A09",2,"A10",2],"Propõe solução prática e sustentável",["A02",2,"A11",3]]},
-// ETAPA 4 — PREFERÊNCIAS (desempate, não somam)
-{id:"p1",etapa:4,tipo:"pref",txt:"Prefiro trabalhar:",opts:["Sozinho(a), no meu ritmo","Em equipe, com gente junto","Misto: parte sozinho, parte em grupo","Tanto faz"]},
-{id:"p2",etapa:4,tipo:"pref",txt:"Ambiente ideal:",opts:["Dinâmico, muda todo dia","Previsível, organizado","Ao ar livre / prático","Tanto faz"]},
-{id:"p3",etapa:4,tipo:"pref",txt:"Contato com pessoas:",opts:["O dia todo, adoro","Pouco, prefiro bastidor","Só quando precisa","Tanto faz"]},
-{id:"p4",etapa:4,tipo:"pref",txt:"Onde me vejo melhor:",opts:["Escritório / computador","Campo / prática / rua","Com pessoas / palco / atendimento","Tanto faz"]}
+{id:"h1",etapa:2,txt:"Você já mexeu com programação, robótica, editou um vídeo ou mexeu em planilhas mais avançadas?",alvos:[["A01",3],["A09",1]]},
+{id:"h2",etapa:2,txt:"Já montou um móvel, fez uma manutenção, solda ou pequeno reparo elétrico?",alvos:[["A02",3]]},
+{id:"h3",etapa:2,txt:"Já ajudou a cuidar de alguém, fez primeiros socorros ou participou de voluntariado em saúde?",alvos:[["A03",3]]},
+{id:"h4",etapa:2,txt:"Já comandou um grupo, vendeu algo ou organizou uma vaquinha ou evento?",alvos:[["A04",3],["A10",1]]},
+{id:"h5",etapa:2,txt:"Você escreve bem, argumenta bem ou já participou de debate e grêmio estudantil?",alvos:[["A05",3],["A07",1]]},
+{id:"h6",etapa:2,txt:"Já deu reforço,monitoria ou explicou uma matéria para um colega?",alvos:[["A06",3]]},
+{id:"h7",etapa:2,txt:"Já criou conteúdo que outras pessoas assistiram, leram ou curtiram?",alvos:[["A07",2],["A08",3]]},
+{id:"h8",etapa:2,txt:"Você já desenhou, fotografou, editou no Canva/CapCut ou cozinhou para outras pessoas?",alvos:[["A08",3],["A12",1]]},
+{id:"h9",etapa:2,txt:"Mandou bem em matemática, fez feira de ciências ou conhece laboratório?",alvos:[["A09",3],["A10",1],["A02",1]]},
+{id:"h10",etapa:2,txt:"Já cuidou de planta ou animal, participou de horta ou conhece o campo?",alvos:[["A11",3],["A12",1]]},
+// ETAPA 3 — COMPETÊNCIAS (8 situações, alternativas coerentes)
+{id:"c1",etapa:3,tipo:"multi",txt:"O grupo da escola travou em um trabalho. Qual é a sua reação?",opts:["Chamo todo mundo, divido as tarefas e marco um prazo",["A04",3,"A02",1],"Lanço uma ideia diferente para destravar a conversa",["A08",3,"A07",2],"Explico com paciência para que todos entendam a parte deles",["A06",3,"A03",1],"Reúno os dados e fatos para decidirmos com base em informação",["A01",3,"A09",2,"A10",1]]},
+{id:"c2",etapa:3,tipo:"multi",txt:"Deu uma pressão na entrega e todo mundo está nervoso. O que você faz?",opts:["Mantenho a calma e acolho quem está preocupado",["A03",3,"A06",1],"Organizo as etapas e distribuo o que falta fazer",["A04",2,"A10",2],"Busco uma solução criativa que ninguém tinha pensado",["A08",3,"A07",2],"Separo o problema em partes e resolvo uma por vez",["A01",3,"A09",2]]},
+{id:"c3",etapa:3,tipo:"multi",txt:"Quando elogiam seu trabalho, o que costam destacar?",opts:["Sua facilidade para falar e convencer",["A07",3,"A06",2],"Sua criatividade e o jeito de apresentar ideias",["A08",3,"A12",1],"Sua organização e atenção aos detalhes",["A04",3,"A10",2],"Seu cuidado com as pessoas do grupo",["A03",3,"A11",2]]},
+{id:"c4",etapa:3,tipo:"multi",txt:"Apareceu um problema novo. Como você prefere enfrentá-lo?",opts:["Vou testando na prática e ajustando no caminho",["A02",3,"A11",1],"Pesquiso a fundo antes de agir",["A09",3,"A03",1],"Converse com as pessoas envolvidas e negocio um caminho",["A05",3,"A04",1],"Parto para criar algo do zero",["A08",3,"A07",1]]},
+{id:"c5",etapa:3,tipo:"multi",txt:"Em um trabalho em equipe, qual é a sua contribuição mais forte?",opts:["Assumo a liderança e distribuo as tarefas",["A04",3,"A05",1],"Cuido da parte visual e da apresentação",["A08",3,"A07",1],"Fico atenta ao bem-estar e ao engajamento do grupo",["A03",3,"A06",2],"Controlo prazos, números e organização",["A10",3,"A02",1]]},
+{id:"c6",etapa:3,tipo:"multi",txt:"Se você pudesse passar uma tarde inteira em uma oficina, qual seria?",opts:["De programação, games ou montagem de sistemas",["A01",3,"A09",1],"De cozinha, hotel ou organização de eventos",["A12",3,"A03",1],"De desenho, design ou fotografia",["A08",3,"A07",1],"De campo, natureza ou laboratório",["A11",3,"A02",1]]},
+{id:"c7",etapa:3,tipo:"multi",txt:"Você errou em algo importante. Como lida com isso?",opts:["Assume, corrige e segue em frente",["A04",2,"A02",2],"Pede ajuda e transforma o erro em aprendizado",["A06",3,"A03",1],"Usa o erro como inspiração para uma ideia nova",["A08",3,"A07",1],"Investiga a causa para não repetir",["A09",3,"A01",2]]},
+{id:"c8",etapa:3,tipo:"multi",txt:"Surgiu um debate sobre um tema social ou ambiental. Como você participa?",opts:["Defendo meu ponto com argumentos",["A05",3,"A04",1],"Escuto todo mundo e ajudo a mediar",["A06",2,"A03",2],"Levo dados e fatos para a conversa",["A09",2,"A10",2],"Proponho uma solução prática e sustentável",["A02",2,"A11",3]]},
+// ETAPA 4 — PREFERÊNCIAS (desempate)
+{id:"p1",etapa:4,tipo:"pref",txt:"Como você prefere trabalhar?",opts:["Sozinho, com meu ritmo","Em equipe, com gente junto","Um misto dos dois","Tanto faz"]},
+{id:"p2",etapa:4,tipo:"pref",txt:"Qual ambiente te deixa mais confortável?",opts:["Movimentado, com novidades todo dia","Organizado e previsível","Ao ar livre, mais prático","Tanto faz"]},
+{id:"p3",etapa:4,tipo:"pref",txt:"E o contato com pessoas durante o trabalho?",opts:["Gosto de estar com pessoas o dia todo","Prefiro pouco contato","Só quando o trabalho pede","Tanto faz"]},
+{id:"p4",etapa:4,tipo:"pref",txt:"Onde você se imagina melhor atuando?",opts:["No computador, em um escritório","Na rua, no campo ou na prática","Atendendo ou apresentando","Tanto faz"]}
 ];
 
+/* Simulados revisados: alternativas incorretas plausíveis */
 const SIMULADOS = {
-generico:{titulo:"Simulado Geral — Processos Seletivos",etapas:["Triagem de currículo (leitura)","Avaliação inicial (interativa)","Dinâmica em grupo (leitura)","Entrevista (leitura)"],questoes:[
-{q:"No currículo, o ideal para quem está no ensino médio é:",o:["Colocar objetivo claro, contato e experiências mesmo que informais","Encher de cursos falsos","Colocar foto de festa e apelido","Deixar sem contato"],c:0,e:"Objetivo + contato + experiências reais já contam muito."},
-{q:"Na triagem, o recrutador olha primeiro:",o:["Erros de português e falta de clareza","Cor da fonte","Quantidade de páginas","Signo"],c:0,e:"Currículo claro e sem erro passa da triagem."},
-{q:"Recebeu um e-mail com entrevista marcada. Você:",o:["Confirma, pesquisa a empresa e chega 15min antes","Vai de qualquer jeito sem pesquisar","Falta sem avisar","Leva um amigo junto sem avisar"],c:0,e:"Confirmar + pesquisar + pontualidade mostra responsabilidade."},
-{q:"Pergunta: 'Me fale sobre você'. Melhor resposta:",o:["Resumo de 1min: quem sou, o que sei, o que quero aprender","Contar a vida toda desde criança","Dizer 'não sei' e ficar em silêncio","Falar mal da escola antiga"],c:0,e:"Pitch curto e honesto funciona."},
-{q:"Pergunta: 'Qual seu ponto a melhorar?' Evite:",o:["Dizer 'sou perfeccionista' de forma ensaiada sem exemplo","Ser honesto com exemplo e plano de melhora","Citar algo real que está desenvolvendo","Mostrar autoconhecimento"],c:0,e:"Resposta genérica sem exemplo enfraquece."},
-{q:"Em dinâmica em grupo, o avaliador observa:",o:["Escuta, cooperação e respeito à vez","Quem grita mais","Quem fica calado no canto","Quem critica os outros"],c:0,e:"Colaboração vale mais que competição."},
-{q:"Colega discorda de você na dinâmica. Você:",o:["Escuta, pondera e propõe um meio-termo","Interrompe e impõe","Desiste na hora","Ri e ignora"],c:0,e:"Negociação respeitosa pontua."},
-{q:"Sobram 10min e 5 questões. Você:",o:["Prioriza as que sabe e chuta o resto com calma","Trava na primeira","Entrega em branco","Copia do lado"],c:0,e:"Gestão do tempo é competência avaliada."},
-{q:"E-mail profissional deve ter:",o:["Assunto claro, saudação, texto curto e assinatura","Só emoji","CAIXA ALTA TUDO","Sem assunto"],c:0,e:"Clareza e formalidade básica."},
-{q:"Roupa para entrevista presencial:",o:["Limpa, neutra e adequada ao local","Chinelo e regata sempre","Fantasia","Uniforme da escola sujo"],c:0,e:"Apresentação conta, sem exagero."},
-{q:"Após a entrevista, o certo é:",o:["Agradecer e aguardar o prazo combinado","Cobrar 10x no WhatsApp no mesmo dia","Sumir","Falar mal nas redes"],c:0,e:"Agradecer mostra profissionalismo."},
-{q:"Se não passar, você:",o:["Pede feedback e continua tentando","Desiste de tudo","Briga com recrutador","Mente no próximo"],c:0,e:"Feedback vira evolução."},
-{q:"No trabalho em equipe, conflito se resolve:",o:["Conversando com respeito e foco na tarefa","Fofocando","Ignorando até explodir","Saindo do grupo"],c:0,e:"Comunicação direta e respeitosa."},
-{q:"Pontualidade significa:",o:["Chegar 10-15min antes, avisar se atrasar","Chegar quando der","Atrasar sempre","Só chefe precisa ser pontual"],c:0,e:"Pontualidade é confiança."},
-{q:"Seus dados no processo seletivo:",o:["Só passe o necessário e desconfie de pedido estranho","Passe senha do banco","Envie documento para qualquer link","Compartilhe tudo"],c:0,e:"Proteja seus dados (LGPD)."}
+generico:{titulo:"Simulado Geral — Processos Seletivos",etapas:["Triagem de currículo","Avaliação inicial","Dinâmica de grupo","Entrevista"],questoes:[
+{q:"Para um estudante do ensino médio, o que deixaria um currículo mais claro na triagem?",o:["Objetivo em uma linha, contato atualizado e experiências mesmo informais","Um texto longo contando toda a história escolar","Somente o nome e a escola, para não ocupar espaço","Vários cursos em que ele não participou"],c:0,e:"Objetivo curto e experiências reais ajudam o recrutador a entender o que você busca."},
+{q:"Ao enviar um currículo por e-mail, o que mostra mais cuidado?",o:["Assunto objetivo, saudação e o currículo em anexo","Enviar sem assunto para o recrutador abrir curioso","Colocar o currículo inteiro no corpo do e-mail","Escrever em letras maiúsculas para chamar atenção"],c:0,e:"Assunto claro e anexo bem nomeado evitam que o currículo se perca."},
+{q:"Você recebeu a confirmação de uma entrevista. Qual é a melhor atitude?",o:["Confirmar o recebimento, pesquisar a empresa e chegar alguns minutos antes","Responder só no dia da entrevista","Deixar para procurar a empresa minutos antes","Pedir para mudar o horário sem motivo"],c:0,e:"Confirmar e pesquisar mostra responsabilidade e interesse."},
+{q:"Na pergunta 'fale sobre você', o que funciona melhor?",o:["Fazer um resumo curto: quem é, o que já faz e o que quer aprender","Contar a infância e todos os detalhes da vida","Responder que não sabe e encerrar o assunto","Falar mal da escola anterior"],c:0,e:"Um resumo de um minuto com exemplo concreto costuma ser bem recebido."},
+{q:"Ao citar um ponto a melhorar, o que evitar?",o:["Dizer 'sou perfeccionista' sem dar um exemplo concreto","Mostrar algo real que está em desenvolvimento","Explicar uma situação e o que aprendeu","Citar uma habilidade que pretende treinar"],c:0,e:"Respostas prontas e genéricas soam ensaiadas; exemplos reais mostram autoconhecimento."},
+{q:"Em uma dinâmica de grupo, o que costuma ser observado?",o:["Como a pessoa escuta, coopera e respeita a vez dos outros","Quem fala mais alto e interrompe mais","Quem fica em silêncio o tempo todo","Quem critica as ideias dos colegas"],c:0,e:"Colaboração e escuta são competências muito observadas."},
+{q:"Um colega discorda de você durante a dinâmica. Como reagir?",o:["Ouvir, considerar o argumento e propor um meio-termo","Interromper e insistir na sua ideia","Desistir na hora e parar de participar","Ignorar o colega e mudar de assunto"],c:0,e:"Negociação respeitosa mostra maturidade e trabalho em equipe."},
+{q:"Sobrou pouco tempo para terminar uma prova. O que fazer?",o:["Responder primeiro as questões que sabe e depois tentar as demais","Parar na primeira dúvida até conseguir resolver","Entregar em branco para não errar","Olhar a resposta do colega ao lado"],c:0,e:"Administrar o tempo é parte da avaliação."},
+{q:"Um e-mail profissional deve ter, no mínimo:",o:["Assunto claro, saudação, mensagem curta e assinatura","Apenas um emoji de saudação","O texto todo em caixa alta","Nenhum assunto"],c:0,e:"Clareza e formalidade simples já melhoram muito a comunicação."},
+{q:"Para uma entrevista presencial, o mais adequado é:",o:["Roupa limpa, discreta e compatível com o local","Roupa de praia, pois entrevista é informal","Fantasia de personagem para ser lembrado","Uniforme da escola sujo"],c:0,e:"Apresentação adequada comunica respeito, sem exagero."},
+{q:"Depois de uma entrevista, o mais indicado é:",o:["Agradecer e aguardar o retorno no prazo combinado","Ligar várias vezes no mesmo dia","Comentar negativamente nas redes sociais","Esperar sem registrar nada"],c:0,e:"Um agradecimento simples reforça o interesse."},
+{q:"Se não for selecionado, o que ajuda mais?",o:["Pedir feedback e continuar se preparando","Desistir de processos seletivos","Discutir com quem decidiu","Declarar que o processo foi injusto"],c:0,e:"Feedback é uma das melhores fontes de melhoria."},
+{q:"Como resolver um conflito no trabalho em equipe?",o:["Conversar com respeito e focar na tarefa","Espalhar a divergência para outros colegas","Ficar em silêncio até o problema passar","Sair do grupo sem avisar"],c:0,e:"Comunicação direta e respeitosa evita que o conflito cresça."},
+{q:"Ser pontual em um processo seletivo significa:",o:["Chegar com antecedência e avisar se houver imprevisto","Chegar exatamente na hora, sem avisar","Atrasar e justificar depois","Comparecer só quando der vontade"],c:0,e:"Pontualidade é um dos sinais mais simples de compromisso."},
+{q:"Sobre seus dados em um processo seletivo:",o:["Informar só o necessário e desconfiar de pedidos estranhos","Passar senhas de outras contas","Enviar documentos por links recebidos sem conferir","Divulgar seus dados nas redes"],c:0,e:"Cuidar dos próprios dados é um direito previsto na LGPD."}
 ]},
-tec:{titulo:"Simulado — Tecnologia (Suporte / Dev Jr)",etapas:["Triagem (leitura)","Teste técnico (interativo)","Entrevista técnica (leitura)"],questoes:[
-{q:"Cliente diz 'minha internet caiu'. Primeiro passo do suporte:",o:["Perguntar o que aparece na tela e se outros aparelhos funcionam","Mandar formatar","Dizer que é vírus sem ver","Pedir para comprar outro roteador"],c:0,e:"Diagnóstico começa pelo sintoma + isolamento."},
-{q:"Senha forte é:",o:["Longa, única, com letras/números/símbolos + 2FA","123456","Seu nome + data","Mesma para tudo"],c:0,e:"Unicidade + tamanho + 2FA."},
-{q:"O que é phishing?",o:["Golpe que se passa por empresa para roubar dados","Tipo de peixe","Antivírus","Cabo de rede"],c:0,e:"Desconfie de link urgente pedindo senha."},
-{q:"Computador lento. Ação segura:",o:["Ver programas iniciando junto e espaço em disco","Apagar pasta System32","Baixar 'otimizador' pirata","Abrir 20 abas a mais"],c:0,e:"Startup + disco + malware real."},
-{q:"Backup 3-2-1 significa:",o:["3 cópias, 2 mídias, 1 fora do local","3 senhas iguais","2 antivírus juntos","1 HD só"],c:0,e:"Redundância salva."},
-{q:"HTML, CSS e JS servem para:",o:["Estrutura, estilo e interação da página","Só hacker usa","Imprimir boleto","Vírus"],c:0,e:"Base do frontend."},
-{q:"Bug que só acontece às vezes. Você:",o:["Anota passos, tenta reproduzir e registra print/log","Finge que não viu","Reinicia e esquece","Culpa o usuário"],c:0,e:"Reproduzir + evidência = QA bom."},
-{q:"Git/commit serve para:",o:["Salvar versões e voltar se der erro","Acelerar internet","Limpar vírus","Hackear"],c:0,e:"Versionamento protege."},
-{q:"Cliente bravo no chat. Você:",o:["Mantém calma, escuta e propõe passo a passo","Responde grosseiro","Some","Manda meme"],c:0,e:"Empatia + processo."},
-{q:"LGPD no suporte: ao atender, você:",o:["Pede só dado necessário e não expõe senha","Pede CPF da família toda","Compartilha tela com senha visível","Anota senha em post-it público"],c:0,e:"Mínimo necessário."},
-{q:"Entrevista online: rede wi-fi aberta:",o:["Evita; usa rede confiável + testa áudio/vídeo antes","Usa qualquer uma sem senha","Deixa microfone estourando","Entra dirigindo"],c:0,e:"Ambiente testa profissionalismo."},
-{q:"Ordenar 3 números. Lógica é:",o:["Comparar e trocar até ordenar","Adivinhar","Somar tudo","Reiniciar PC"],c:0,e:"Comparação + troca."},
-{q:"Dado sensível vazou. Primeiro:",o:["Avisar responsável e trocar senhas","Apagar tudo escondido","Postar no status","Ignorar"],c:0,e:"Transparência + contenção."},
-{q:"Portfólio Jr sem experiência: vale:",o:["Projetos de curso + GitHub organizado","Nada, só diploma conta","Mentir experiência","Só certificado pago"],c:0,e:"Projeto real > certificado."},
-{q:"'Por que tecnologia?' Boa resposta:",o:["Exemplo real do que já fez + o que quer aprender","'Porque dá dinheiro' seco","'Não sei'","Falar mal de outra área"],c:0,e:"Exemplo + vontade de aprender."}
+tec:{titulo:"Simulado — Tecnologia (Suporte / Dev Jr)",etapas:["Triagem","Teste técnico","Entrevista técnica"],questoes:[
+{q:"Um usuário diz que a internet caiu. Qual é o primeiro passo do suporte?",o:["Perguntar o que aparece na tela e testar outro aparelho na mesma rede","Solicitar a formatação imediatamente","Afirmar que é vírus antes de investigar","Pedir a compra de um roteador novo"],c:0,e:"Começar pelo sintoma e isolar o problema evita diagnósticos precipitados."},
+{q:"O que caracteriza uma senha mais segura?",o:["Ser longa, única e combinada com verificação em duas etapas","Usar a data de nascimento para facilitar a lembrança","Repetir a mesma senha em vários serviços","Ter apenas quatro caracteres"],c:0,e:"Tamanho, unicidade e segunda etapa aumentam bastante a proteção."},
+{q:"Você recebe um e-mail do 'banco' pedindo sua senha com urgência. Como agir?",o:["Desconfiar e acessar o site pelo endereço oficial","Enviar a senha para não perder o prazo","Clicar no link sem conferir o remetente","Responder com os dados pedidos"],c:0,e:"Esse é um caso típico de phishing: a urgência é usada para pressionar."},
+{q:"O computador está lento. Qual atitude é mais segura?",o:["Verificar programas que iniciam junto e o espaço livre em disco","Apagar pastas do sistema para liberar espaço","Baixar um otimizador de fonte desconhecida","Abrir mais abas para testar o desempenho"],c:0,e:"Antes de qualquer coisa, observe o que está consumindo recursos."},
+{q:"O que significa a regra de backup 3-2-1?",o:["Três cópias, em dois tipos de mídia, com uma fora do local","Três senhas iguais em dois computadores","Dois antivírus e uma pasta oculta","Um único arquivo salvo na nuvem"],c:0,e:"Ter cópias em lugares diferentes protege contra falhas e acidentes."},
+{q:"Em uma página web, qual é o papel do CSS?",o:["Definir o visual e o layout da estrutura HTML","Armazenar dados no banco de dados","Substituir o HTML por completo","Criar conexões com o servidor"],c:0,e:"HTML estrutura, CSS estiliza e JavaScript adiciona interatividade."},
+{q:"Um erro só aparece às vezes. Como registrá-lo bem?",o:["Anotar os passos, o horário e o que apareceu na tela","Reiniciar o computador e esquecer o ocorrido","Culpar o usuário sem perguntar","Fingir que não aconteceu"],c:0,e:"Reproduzir o erro com evidências ajuda a equipe a corrigi-lo."},
+{q:"Para que serve o Git em um projeto?",o:["Guardar versões do código e permitir voltar atrás","Aumentar a velocidade da internet","Limpar vírus do computador","Criar senhas automaticamente"],c:0,e:"Versionamento é essencial para trabalhar em equipe e recuperar mudanças."},
+{q:"Um cliente está irritado no chat. Como responder?",o:["Manter a calma, ouvir e oferecer um passo a passo","Responder com a mesma irritação","Encerrar a conversa sem explicação","Mandar uma piada para amenizar"],c:0,e:"Empatia com um processo claro costuma reduzir a tensão."},
+{q:"Ao atender um usuário, o que dice respeito à LGPD?",o:["Pedir apenas os dados necessários e não expor informações de terceiros","Solicitar a senha para conferir o cadastro","Pedir documentos de toda a família","Compartilhar a tela com dados visíveis"],c:0,e:"O mínimo necessário já é suficiente para a maioria dos atendimentos."},
+{q:"Em uma entrevista online, o que preparar antes?",o:["Testar câmera, microfone e usar uma rede estável","Entrar sem testar e resolver durante a chamada","Usar qualquer rede aberta sem senha","Deixar o microfone desligado sem avisar"],c:0,e:"Testar antes evita problemas que consomem o tempo da entrevista."},
+{q:"Para ordenar três números, qual é a ideia básica?",o:["Comparar valores e trocar de posição quando necessário","Somar os três e dividir por três","Adivinhar a ordem","Reiniciar o computador"],c:0,e:"Comparação e troca estão na base de algoritmos de ordenação."},
+{q:"Você percebeu que um dado sensível vazou. Qual é a primeira atitude?",o:["Avisar o responsável e trocar as senhas envolvidas","Apagar os logs para ninguém perceber","Publicar o ocorrido em redes sociais","Ignorar até alguém reclamar"],c:0,e:"Comunicação rápida e contenção reduzem os danos."},
+{q:"Para um primeiro emprego na área, o que vale mais em um portfólio?",o:["Projetos próprios bem organizados, mesmo que simples","Somente certificados pagos","Experiência inventada","Diploma sem nenhum projeto"],c:0,e:"Projetos reais mostram o que você sabe fazer na prática."},
+{q:"Ao responder 'por que tecnologia?', o que soa melhor?",o:["Contar um projeto real e mostrar vontade de aprender mais","Dizer que é só pelo salário","Responder que não sabe","Criticar outra área"],c:0,e:"Exemplo concreto e motivação para aprender são bons argumentos."}
 ]},
-saude:{titulo:"Simulado — Saúde (Apoio / Atendimento)",etapas:["Triagem (leitura)","Avaliação técnica e ética (interativa)","Entrevista (leitura)"],questoes:[
-{q:"Paciente ansioso na recepção. Você:",o:["Acolhe com calma, explica o próximo passo","Ignora","Manda esperar sem info","Atende gritando"],c:0,e:"Acolhimento reduz ansiedade."},
-{q:"Higiene das mãos: quando?",o:["Antes e depois de cada atendimento","Só no fim do dia","Nunca","Só se ver sujeira"],c:0,e:"Protocolo básico salva vidas."},
-{q:"Dado de paciente no WhatsApp:",o:["Nunca compartilha sem autorização e usa canal oficial","Encaminha para grupo da família","Posta no status","Printa e guarda no celular"],c:0,e:"Sigilo é lei e ética."},
-{q:"Queda com sangramento leve. Primeiro:",o:["Pressionar com gaze limpa e chamar responsável","Passar pasta de dente","Dar remédio qualquer","Sair correndo"],c:0,e:"Pressão + assepsia + avisar."},
-{q:"Engasgo leve (consegue tossir). Você:",o:["Incentiva tossir e observa, sem bater forte","Dá soco nas costas","Dá água à força","Ignora"],c:0,e:"Tosse é o melhor mecanismo."},
-{q:"Medicação: regra de ouro:",o:["Paciente, dose, hora, via e registro certos + sem automedicar","Dar o que tiver","Adivinhar dose","Pular registro"],c:0,e:"5 certos."},
-{q:"Comunicação com idoso:",o:["Fala pausada, olho no olho, confirma entendimento","Grita","Usa termo técnico difícil","Fala só com acompanhante"],c:0,e:"Clareza + respeito."},
-{q:"Resíduo perfurocortante vai em:",o:["Caixa rígida amarela (descarpack)","Lixo comum","Vaso","Bolso"],c:0,e:"Descarte correto evita acidente."},
-{q:"Sinais vitais básicos incluem:",o:["Temperatura, pressão, pulso, respiração","Signo, altura do salto","Cor favorita","Time do coração"],c:0,e:"SSVV base."},
-{q:"Trabalho em equipe na saúde exige:",o:["Passagem de plantão clara e sem omissão","Fofoca","Cada um por si","Esconder erro"],c:0,e:"Handoff salva."},
-{q:"Estresse e burnout: prevenção é:",o:["Pausa, sono, apoio e falar quando passa do limite","Virar 24h sempre","Ignorar","Culpar paciente"],c:0,e:"Autocuidado é profissional."},
-{q:"Consentimento: antes de procedimento simples, você:",o:["Explica e pede autorização","Faz sem avisar","Força","Grava sem permissão"],c:0,e:"Autonomia do paciente."},
-{q:"Queda de idoso em casa: orientação é:",o:["Ambiente sem tapete solto, luz e apoio","Deixar tudo escorregadio","Trancar no quarto","Nada muda"],c:0,e:"Prevenção domiciliar."},
-{q:"Emergência real (desmaio). Primeiro:",o:["Ver segurança, chamar ajuda e SAMU 192","Jogar água gelada e sacudir","Arrastar sozinho","Filmar"],c:0,e:"Cena segura + ajuda."},
-{q:"'Por que saúde?' Boa resposta:",o:["Exemplo de cuidado real + vontade de estudar a área","'Dá status'","'Mandaram eu fazer'","Falar mal de paciente"],c:0,e:"Vocação + preparo."}
+saude:{titulo:"Simulado — Saúde (Apoio / Atendimento)",etapas:["Triagem","Avaliação técnica e ética","Entrevista"],questoes:[
+{q:"Um paciente chega ansioso à recepção. Como você acolhe?",o:["Fala com calma e explica o próximo passo","Ignora até ele se acalmar sozinho","Diz para esperar sem dar informação","Atende com voz alta para chamar atenção"],c:0,e:"Acolhimento e informação reduzem a ansiedade."},
+{q:"Quando lavar as mãos no atendimento?",o:["Antes e depois de cada contato com o paciente","Somente no fim do plantão","Apenas se as mãos estiverem visivelmente sujas","Nunca, pois o álcool resseca a pele"],c:0,e:"A higienização antes e depois é uma das medidas mais importantes."},
+{q:"Um parente pede informações do paciente pelo WhatsApp. Como agir?",o:["Não compartilhar sem autorização e encaminhar ao canal oficial","Mandar um resumo rápido por mensagem","Encaminhar para o grupo da família","Printar o prontuário e enviar"],c:0,e:"Sigilo é dever ético e legal, mesmo com familiares."},
+{q:"Houve uma queda com sangramento leve. Qual é o primeiro cuidado?",o:["Compressão com gaze limpa e aviso ao responsável","Passar pasta de dente no local","Dar um medicamento qualquer","Sair correndo para buscar ajuda sem estancar"],c:0,e:"Estancar, higienizar e comunicar são os primeiros passos."},
+{q:"Alguém está engasgado, mas consegue tossir. O que fazer?",o:["Incentivar a tosse e observar sem bater nas costas","Dar um soco forte entre as escápulas","Oferecer água à força","Ignorar e esperar passar"],c:0,e:"Se a pessoa consegue tossir, a tosse é o mecanismo mais eficaz."},
+{q:"Na administração de medicamentos, o que conferir?",o:["Paciente, Dose, Hora, Via e Registro","Apenas o nome do remédio","Somente a hora","O horário do plantão"],c:0,e:"Conferir os cinco certos evita erros e garante rastreabilidade."},
+{q:"Como falar com uma pessoa idosa em uma consulta?",o:["Com calma, olho no olho e confirmando se ela entendeu","Gritando para garantir que ouviu","Usando termos técnicos sem explicar","Só com o acompanhante"],c:0,e:"Clareza e respeito melhoram a compreensão e a segurança."},
+{q:"Onde descartar material perfurocortante?",o:["Em caixa rígida própria, identificada para resíduos","No lixo comum","No vaso sanitário","No bolso do uniforme"],c:0,e:"O descarte correto protege quem manipula o lixo."},
+{q:"Quais são sinais vitais básicos?",o:["Temperatura, pressão arterial, pulso e respiração","Altura, peso, signo e cor dos olhos","Time do coração e cidade natal","Nome da escola e série"],c:0,e:"Esses quatro sinais dão uma primeira leitura do estado da pessoa."},
+{q:"O que exige uma boa passagem de plantão?",o:["Informações claras, sem omitir nada relevante","Comentários informais sobre o paciente","Cada profissional agir por conta própria","Esconder erros para não gerar conflito"],c:0,e:"Uma passagem de plantão completa evita falhas de continuidade."},
+{q:"Como prevenir estresse e esgotamento na equipe?",o:["Respeitar pausas, sono, apoio e falar quando o limite chegar","Trabalhar sem pausas para ganhar experiência","Ignorar cansaço até aparecer um problema","Culpar o paciente pelo cansaço"],c:0,e:"Autocuidado também é parte da qualidade do atendimento."},
+{q:"Antes de um procedimento simples, o que fazer?",o:["Explicar o que será feito e pedir autorização","Fazer sem avisar para não preocupar","Realizar o procedimento à força","Gravar sem permissão"],c:0,e:"Consentimento e informação são direitos do paciente."},
+{q:"Como orientar a prevenção de quedas na casa de uma pessoa idosa?",o:["Retirar tapetes soltos, melhorar a luz e instalar apoios","Deixar o chão escorregadio para chamar atenção","Trancar a pessoa no quarto","Não mudar nada"],c:0,e:"Pequenas mudanças no ambiente evitam acidentes comuns."},
+{q:"Diante de uma emergência com desmaio, o que fazer primeiro?",o:["Garantir a segurança do local, pedir ajuda e acionar o serviço de emergência","Jogar água gelada e sacudir a pessoa","Arrastar sozinho para outro lugar","Filmar para mostrar depois"],c:0,e:"Segurança da cena e ajuda especializada vêm antes de qualquer manobra."},
+{q:"Ao responder 'por que saúde?', o que tem mais sentido?",o:["Contar uma experiência real de cuidado e o que quer aprender","Dizer que é só pelo status","Responder que foi escolha de outra pessoa","Criticar quem trabalha na área"],c:0,e:"Motivação ligada a experiência real mostra consistência."}
 ]}
 };
 
+/* Materiais de apoio ampliados */
 const MATERIAIS = {
-curriculo:{titulo:"Currículo — passo a passo",itens:["Cabeçalho: nome, cidade/UF, telefone, e-mail profissional","Objetivo em 1 linha (ex: Jovem Aprendiz – Atendimento)","Resumo: 2 linhas com o que você já faz bem","Experiências mesmo informais: bico, voluntariado, escola, igreja","Educação: escola, série, cursos com carga horária","Habilidades: Canva, Excel, comunicação, pontualidade","Evite: erro de português, foto de festa, mentira, 3 páginas","Modelo de 1 página para copiar na escola/lan house"]},
-redacao:{titulo:"Redação — estrutura que passa",itens:["Introdução: tema + sua tese em 3 linhas","2 parágrafos de argumento com exemplo real","Conclusão com proposta (quem faz o quê)","Conectivos: além disso, porém, portanto, por fim","Revise: ortografia, crase e repetição","Treine 1 redação/semana com tema de processo seletivo"]}
+curriculo:{titulo:"Currículo — passo a passo",itens:[
+"Cabeçalho: coloque nome completo, cidade e UF, telefone com DDD e um e-mail simples. Evite apelidos e e-mails com piadas. Se tiver LinkedIn ou portfólio, inclua o link.",
+"Objetivo: escreva uma linha dizendo que tipo de oportunidade você procura. Exemplo: 'Estudante do 2º ano do ensino médio, procura primeiro emprego na área administrativa.' Evite frases genéricas como 'quero crescer na vida'.",
+"Resumo pessoal: em duas ou três linhas, fale do que você já faz bem e do que quer desenvolver. Exemplo: 'Organizo eventos da escola, gosto de planilhas e estou aprendendo Excel.'",
+"Experiências: inclua estágio, bico, trabalho voluntário, grêmio, projeto escolar ou ajuda em casa. Escreva o que você fazia e o que aprendeu. Mesmo sem carteira assinada, a vivência conta.",
+"Educação: informe a escola, a série que cursa e o previsão de conclusão. Liste cursos com nome da instituição e carga horária. Não invente cursos que você não fez.",
+"Habilidades: cite ferramentas e competências que você realmente usa, como Canva, Excel, PowerPoint, comunicação, pontualidade e trabalho em equipe. Escolha as que combinam com a vaga.",
+"O que evitar: erro de português, foto de festa, apelido, informação falsa, currículo com três páginas e lista longa de cursos que não têm relação com a vaga.",
+"Modelo de uma página:nome, contato, objetivo, resumo, experiências, educação e habilidades. Use fonte legível, espaçamento confortável e salve em PDF. Peça para alguém revisar antes de enviar."
+]},
+redacao:{titulo:"Redação — estrutura que passa (base ENEM)",itens:[
+"Introdução: comece com uma contextualização curta do tema e termine com sua tese, ou seja, o que você vai defender. No ENEM, a tese precisa aparecer já no primeiro parágrafo.",
+"Argumento 1: apresente uma razão que sustente sua tese. Use repertório: dado, lei, obra, evento histórico ou exemplo do cotidiano. Depois explique como esse repertório prova seu ponto.",
+"Argumento 2: traga outro argumento, de preferência com um repertório diferente do primeiro. Assim a redação fica mais rica e mostra que você consegue relacionar ideias.",
+"Conclusão: retome a tese e apresente uma proposta de intervenção. No ENEM, a proposta deve ter agente, ação, meio, finalidade e detalhamento. Exemplo: 'O Ministério da Educação deve promover... por meio de... com o objetivo de...'.",
+"Coesão: use conectivos com moderação — além disso, porém, portanto, assim, desse modo. Eles ajudam o leitor a acompanhar o raciocínio, mas não devem repetir o tempo todo.",
+"Revisão: leia em voz alta e confira ortografia, crase, concordância e pontuação. Treine com temas de edições anteriores do ENEM e compare sua evolução ao longo das semanas."
+]}};
+
+/* Textos explicativos da trilha (expandidos no clique) */
+const TRILHA_EXP={
+1:["Primeiro, descubra o que a área faz no dia a dia. Assista a vídeos curtos, leia textos de quem atua e anote o que chamou sua atenção.","Experimente algo simples e gratuito: um mini-projeto, um exercício ou uma atividade de uma semana. O objetivo é sentir se você gosta da prática, não só da ideia.","Converse com alguém da área. Pergunte como foi o início, o que é difícil e o que a pessoa faria diferente. Isso ajuda a enxergar a realidade da profissão.","Depois de experimentar, procurе um curso introdutório ou técnico. Compare grade, duração e custo. Só então pense em formação mais longa."],
+2:["Nesse momento, o mais importante é reconhecer o que você já construiu e dar o próximo passo com segurança.","Reúna seus trabalhos em um portfólio simples. Mesmo projetos de escola Mostram o que você sabe fazer.","Busque uma experiência prática: projeto voluntário, estágio, bico ou participação em evento da área.","Quando tiver base e prática, invista em aperfeiçoamento e comece a se preparar para oportunidades reais."]
 };
