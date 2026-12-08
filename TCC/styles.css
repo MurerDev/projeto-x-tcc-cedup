@@ -281,6 +281,9 @@ canvas.chart{height:200px}
 .conta-avatar{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;font-size:1.5rem;font-weight:900;display:grid;place-items:center}
 .conta-cartao h3{margin:0}.conta-cartao p{margin:2px 0;color:var(--blue-dark);font-weight:800}.conta-cartao small{color:var(--muted)}
 .acoes-conta{display:flex;flex-wrap:wrap;gap:8px}
+.campo-label{display:flex;flex-direction:column;gap:5px;font-size:.72rem;font-weight:900;letter-spacing:.6px;color:var(--muted)}
+.campo-label input{padding:12px;border:1.5px solid #2e9bf0;border-radius:10px;background:#0e2a4f;color:#dce9ff;outline:none;font-family:inherit;font-size:.9rem}
+.campo-label input::placeholder{color:#5e8fc4}
 select{padding:9px;border:1.5px solid var(--line);border-radius:10px;flex:1}
 @media(max-width:620px){.mini-dashboard{grid-template-columns:1fr}.trilha-texto{padding-left:14px}}
 /* footer */
