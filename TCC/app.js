@@ -29,9 +29,11 @@ function renderAreasFull(){$('#areasFull').innerHTML=AREAS.map(areaCard).join(''
 document.addEventListener('click',e=>{const c=e.target.closest('[data-area]');if(c)openTrilha(c.dataset.area)});
 
 /* Trilha clicável com texto expandido */
-function textoTrilha(a,passo){const t=TRILHA_EXP[passo];
- if(passo===1)return `${t[0]} Em ${a.nome.toLowerCase()}, isso pode aparecer em ${a.carreiras.slice(0,2).join(' ou ').toLowerCase()}. ${t[1]} Você não precisa decidir nada agora: só observe o que sentiu. ${t[2]} Essa conversa costuma mostrar detalhes que nenhum texto mostra. ${t[3]} Olhe grades e pré-requisitos com calma antes de escolher.`;
- return `${t[0]} Separe seus trabalhos em um único lugar, com data e uma frase explicando o que você fez. ${t[1]} Mostre esse material para alguém da área e peça um retorno sincero. ${t[2]} Participe de um projeto, voluntariado ou pequeno trabalho remunerado. ${t[3]} Com base no que viveu, escolha um curso e comece a se preparar para processos seletivos.`;
+function bloco(titulo,texto){return `<div class="trilha-bloco"><b>${titulo}</b><p>${texto}</p></div>`}
+function textoTrilha(a,passo){
+ const t=TRILHA_EXP[passo]||[];
+ if(passo===1)return bloco('O que fazer',t[0])+bloco('Experimente',t[1])+bloco('Converse com alguém',t[2])+bloco('Próximo passo',t[3]+' Em '+a.nome.toLowerCase()+', isso pode aparecer em '+a.carreiras.slice(0,2).join(' ou ').toLowerCase()+'.');
+ return bloco('Organize',t[0])+bloco('Mostre seu trabalho',t[1])+bloco('Ganhe prática',t[2])+bloco('Prepare-se',t[3]);
 }
 function openTrilha(cod){const a=AREAS.find(x=>x.cod===cod),r=DB.read('px_lastResult',null);const v=r?.scores?.[cod]||0;
  const passos=['Experimente e conheça a área','Desenvolva habilidades','Ganhe prática','Prepare-se para oportunidades'];
@@ -69,7 +71,7 @@ function renderJogo(){
  const q=J.perguntas[J.idx],ops=opcoesDe(q);
  $('#quizStatus').textContent=`ETAPA ${J.etapa}/4 · ${PILAR_NOMES[J.etapa]}`;
  card.innerHTML=`<div class="card-header"><span class="card-pilar">${PILAR_NOMES[J.etapa]}</span><span class="card-num">Pergunta ${posDoIndice(J.idx)} de ${PILAR_TOTAL[J.etapa]}</span></div><h3 class="card-txt">${q.txt}</h3><div class="card-options">${ops.map(o=>`<label class="${J.ans[q.id]===o.orig?'sel':''}"><input type="radio" name="q" value="${o.orig}" ${J.ans[q.id]===o.orig?'checked':''}/> ${o.texto}</label>`).join('')}</div><div class="card-nav"><button class="btn-ghost dark" id="btnVoltar">Voltar</button><button class="btn-primary" id="btnProximo">Próxima</button></div>`;
- $$('#gameCard input').forEach(r=>r.onchange=()=>{J.ans[r.name]=parseInt(r.value);$$('#gameCard label').forEach(l=>l.classList.remove('sel'));r.closest('label').classList.add('sel');salvarProgresso()});
+ $$('#gameCard input').forEach(r=>r.onchange=()=>{J.ans[q.id]=parseInt(r.value);$$('#gameCard label').forEach(l=>l.classList.remove('sel'));r.closest('label').classList.add('sel');salvarProgresso()});
  $('#btnVoltar').onclick=()=>{if(J.idx>0){J.idx--;J.etapa=etapaDoIndice(J.idx);renderJogo();salvarProgresso()}};
  $('#btnProximo').onclick=()=>{if(J.ans[q.id]===undefined){toast('Responda antes de andar');return}animar(()=>{const f=FASES[J.etapa-1];J.idx++;if(J.idx>=J.perguntas.length){J.finished=true;salvarProgresso(true);renderJogo();return}if(J.idx>=f.fim){toast('Etapa concluída! Próxima liberada.');salvarProgresso();renderFases();return}J.etapa=etapaDoIndice(J.idx);renderJogo();salvarProgresso()})};
 }
@@ -176,7 +178,7 @@ function renderConta(){const m=me();if(!m){$('#contaSub').textContent='ENTRAR OU
  <div class="panel" style="margin-top:12px"><b>Apresentação para a banca</b><p class="form-hint">Use demo_banca / demo123.</p><button class="btn-ghost dark" id="demoBtn">Entrar com a conta demo</button></div></div>`;bindAuth();return}
  $('#contaSub').textContent=m.username.toUpperCase();
  $('#contaBox').innerHTML=`<div class="conta-cartao"><div class="conta-avatar">${m.nome[0].toUpperCase()}</div><div><h3>${m.nome}</h3><p>@${m.username}</p><small>Idade: ${m.idade||'—'} · Estado: ${m.cidade||'—'}</small></div></div>
- <div class="panel"><h3>O que você quer fazer?</h3><div class="acoes-conta"><button class="btn-primary" data-go="jogo">Começar novo questionário</button><button class="btn-ghost dark" data-go="simulado">Refazer simulado</button><button class="btn-ghost dark" data-go="historico">Ver histórico completo</button><button class="btn-ghost dark" id="btnZerar">Zerar progresso atual</button></div></div>
+ <div class="panel"><h3>O que você quer fazer?</h3><div class="acoes-conta"><button class="btn-primary" data-go="jogo">Começar novo questionário</button><button class="btn-primary" data-go="simulado">Refazer simulado</button><button class="btn-primary" data-go="historico">Ver histórico completo</button><button class="btn-primary" id="btnZerar">Zerar progresso atual</button></div></div>
  <div class="row2"><button class="btn-ghost dark" id="btnOut">Sair da conta</button><button class="btn-ghost dark" id="btnDel" style="color:#A83A2E">Excluir conta</button></div>
  <p class="form-hint">Excluir apaga tudo, sem retenção.</p>`;
  $('#btnOut').onclick=async()=>{await logout();toast('Sessão encerrada');go('inicio')};
@@ -212,7 +214,7 @@ const HELP_REGRAS=[
 const HELP_FORA="Posso falar só sobre o Projeto X: cálculo, questionário, áreas, simulados, histórico, materiais, conta e privacidade. Pergunte algo sobre o site.";
 function initHelp(){const f=$('#helpFab'),p=$('#helpPanel');if(!f||!p)return;f.onclick=()=>{p.hidden=!p.hidden;f.classList.remove('pulso')};$('#helpClose').onclick=()=>p.hidden=true;
  $('#helpForm').onsubmit=e=>{e.preventDefault();const v=$('#helpText').value.trim();if(!v)return;add(v,'user');$('#helpText').value='';const d=document.createElement('div');d.className='help-msg bot help-typing';d.textContent='pensando...';$('#helpMsgs').append(d);setTimeout(()=>{d.remove();const t=v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const r=HELP_REGRAS.find(x=>x.t.test(t));add(r?r.r:HELP_FORA,'bot')},450)};
- $('#helpSug').innerHTML=HELP_SUG.map(s=>`<button type="button">${s}</button>`).join('');$$('#helpSug button').forEach(b=>b.onclick=()=>{$('#helpText').value=b.textContent;$('#helpForm').requestSubmit()});
+ $('#helpSug').innerHTML='<button type="button" id="helpToggle">Sugestões −</button>'+HELP_SUG.map(s=>`<button type="button" class="sug-item">${s}</button>`).join('');$('#helpToggle').onclick=()=>{const hide=!$('#helpSug').classList.contains('recolhido');$('#helpSug').classList.toggle('recolhido',hide);$('#helpToggle').textContent=hide?'Sugestões +':'Sugestões −'};$$('.sug-item').forEach(b=>b.onclick=()=>{$('#helpText').value=b.textContent;$('#helpForm').requestSubmit()});
  add('Olá! Sou o ajudante do Projeto X. Pergunte sobre o cálculo, as áreas, os simulados ou me diga o que você gosta de fazer.','bot');setTimeout(()=>f.classList.add('pulso'),2500)}
 function add(t,c){const d=document.createElement('div');d.className='help-msg '+c;d.textContent=t;$('#helpMsgs').append(d);$('#helpMsgs').scrollTop=$('#helpMsgs').scrollHeight}
 document.addEventListener('click',e=>{if(e.target.id==='btnPrint')window.print();if(e.target.id==='btnExport'){const r=DB.read('px_lastResult',null);if(!r)return toast('Sem resultado');const b=new Blob([JSON.stringify(r,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='projeto-x-resultado.json';a.click()}});
