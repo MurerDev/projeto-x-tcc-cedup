@@ -62,12 +62,14 @@ function opcoesDe(q){const ord=J.ordem[q.id]||[...Array(q.tipo==='pref'?q.opts.l
 async function salvarProgresso(f=false){if(!me())return;const b={idx:J.idx,etapa:J.etapa,respostas:J.ans,finalizado:f};try{if(apiOnline)await api('/api/progresso',{method:'PUT',body:JSON.stringify(b)});else DB.write('px_progresso',b)}catch(e){DB.write('px_progresso',b)}}
 function animar(cb){const c=$('#gameCharacter'),d=$$('.path-dot'),alvo=d[Math.min(J.idx+1,d.length-1)];c.classList.add('walking');if(alvo)c.style.left=alvo.offsetLeft+'px';setTimeout(()=>{c.classList.remove('walking');cb()},650)}
 function renderJogo(){
+ if($('#btnVoltarTopo'))$('#btnVoltarTopo').hidden=false;
+ if($('#btnProximoTopo'))$('#btnProximoTopo').textContent='Próxima pergunta';
  $('#gameEtapa').textContent=J.finished?J.perguntas.length:J.idx+1;$('#gameTotal').textContent=J.perguntas.length;$('#gamePilar').textContent=PILAR_NOMES[J.etapa]||'';
  $('#gameProgress').style.width=J.finished?'100%':Math.round((J.idx/J.perguntas.length)*100)+'%';
  const pts=$('#pathPoints');pts.innerHTML='';for(let i=0;i<J.perguntas.length;i++){const d=document.createElement('div');d.className='path-dot'+(i<J.idx?'done':i===J.idx?'active':'');pts.append(d)}
  const c=$('#gameCharacter'),d=$$('.path-dot');if(d[J.idx]){c.style.transition='none';c.style.left=d[J.idx].offsetLeft+'px';c.style.top='-52px'}
  const card=$('#gameCard');
- if(J.finished){card.innerHTML=`<div class="card-header"><span class="card-pilar">Concluído</span></div><div class="card-txt">Você respondeu todas as etapas.</div><div class="card-nav"><button class="btn-primary" id="btnFinalizarJogo">Ver meu resultado</button></div>`;$('#btnFinalizarJogo').onclick=async()=>{const r=calc();await salvarResultado(r);exibirResultado(r)};return}
+ if(J.finished){card.innerHTML=`<div class="card-header"><span class="card-pilar">Concluído</span></div><div class="card-txt">Você respondeu todas as etapas.</div><div class="card-nav"><button class="btn-primary" id="btnFinalizarJogo">Ver meu resultado</button></div>`;const finalizar=async()=>{const r=calc();await salvarResultado(r);exibirResultado(r)};$('#btnFinalizarJogo').onclick=finalizar;$('#btnProximoTopo').textContent='Ver meu resultado';$('#btnProximoTopo').onclick=finalizar;$('#btnVoltarTopo').hidden=true;return}
  const q=J.perguntas[J.idx],ops=opcoesDe(q);
  $('#quizStatus').textContent=`ETAPA ${J.etapa}/4 · ${PILAR_NOMES[J.etapa]}`;
  card.innerHTML=`<div class="card-header"><span class="card-pilar">${PILAR_NOMES[J.etapa]}</span><span class="card-num">Pergunta ${posDoIndice(J.idx)} de ${PILAR_TOTAL[J.etapa]}</span></div><h3 class="card-txt">${q.txt}</h3><div class="card-options">${ops.map(o=>`<label class="${J.ans[q.id]===o.orig?'sel':''}"><input type="radio" name="q" value="${o.orig}" ${J.ans[q.id]===o.orig?'checked':''}/> ${o.texto}</label>`).join('')}</div><div class="card-nav"><button class="btn-ghost dark" id="btnVoltar">Voltar</button><button class="btn-primary" id="btnProximo">Próxima</button></div>`;
