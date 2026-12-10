@@ -60,8 +60,6 @@ async function prepararJogo(){montarPerguntas();let p=null;if(me()){try{p=apiOnl
 function opcoesDe(q){const ord=J.ordem[q.id]||[...Array(q.tipo==='pref'?q.opts.length:(q.tipo==='multi'?q.opts.length/2:5)).keys()];
  return ord.map((orig,i)=>{if(q.tipo==='pref')return{orig,texto:q.opts[orig]};if(q.tipo==='multi')return{orig,texto:q.opts[orig*2]};const esc=J.etapa===1?ESC_1:ESC_2;return{orig,texto:`${orig} — ${esc[orig]}`}})}
 async function salvarProgresso(f=false){if(!me())return;const b={idx:J.idx,etapa:J.etapa,respostas:J.ans,finalizado:f};try{if(apiOnline)await api('/api/progresso',{method:'PUT',body:JSON.stringify(b)});else DB.write('px_progresso',b)}catch(e){DB.write('px_progresso',b)}}
-function posicaoBarra(i){return Math.round((i/Math.max(1,J.perguntas.length-1))*100)}
-function animar(cb){const c=$('#gameCharacter');c.classList.add('walking');c.style.left=posicaoBarra(J.idx+1)+'%';setTimeout(()=>{c.classList.remove('walking');cb()},650)}
 function atualizarSidebar(){
  const resp=J.perguntas.filter(q=>J.ans[q.id]!==undefined).length;
  const pct=Math.round((resp/J.perguntas.length)*100);
@@ -74,22 +72,21 @@ function atualizarSidebar(){
  $('#sidebarBarra').style.width=pct+'%';
  $('#sidebarInfo').textContent=resp+' de '+J.perguntas.length+' perguntas respondidas';
 }
+function responderAtual(valor){const atual=J.perguntas[J.idx];if(!atual)return;J.ans[atual.id]=valor;atualizarSidebar();salvarProgresso()}
+function proximaPergunta(){const atual=J.perguntas[J.idx];if(!atual)return;if(J.ans[atual.id]===undefined){toast('Responda antes de andar');return}const f=FASES[J.etapa-1];J.idx++;if(J.idx>=J.perguntas.length){J.finished=true;salvarProgresso(true);renderJogo();return}if(f&&J.idx>=f.fim){toast('Etapa concluída! Próxima liberada.');salvarProgresso();renderFases();return}J.etapa=etapaDoIndice(J.idx);renderJogo();salvarProgresso()}
 function renderJogo(){
  atualizarSidebar();
  if($('#btnVoltarTopo'))$('#btnVoltarTopo').hidden=false;
  if($('#btnProximoTopo'))$('#btnProximoTopo').textContent='Próxima pergunta';
- $('#gameEtapa').textContent=J.finished?J.perguntas.length:J.idx+1;$('#gameTotal').textContent=J.perguntas.length;$('#gamePilar').textContent=PILAR_NOMES[J.etapa]||'';
- $('#gameProgress').style.width=J.finished?'100%':Math.round((J.idx/J.perguntas.length)*100)+'%';
   const pctBarra=Math.round((J.idx/J.perguntas.length)*100);$('#pathBarraFill').style.width=pctBarra+'%';
-  const c=$('#gameCharacter');c.style.transition='none';c.style.left=posicaoBarra(J.idx)+'%';c.style.top='-52px'
  const card=$('#gameCard');
  if(J.finished){card.innerHTML=`<div class="card-header"><span class="card-pilar">Concluído</span></div><div class="card-txt">Você respondeu todas as etapas.</div><div class="card-nav"><button class="btn-primary" id="btnFinalizarJogo">Ver meu resultado</button></div>`;const finalizar=async()=>{const r=calc();await salvarResultado(r);exibirResultado(r)};$('#btnFinalizarJogo').onclick=finalizar;$('#btnProximoTopo').textContent='Ver meu resultado';$('#btnProximoTopo').onclick=finalizar;$('#btnVoltarTopo').hidden=true;return}
  const q=J.perguntas[J.idx],ops=opcoesDe(q);
  $('#quizStatus').textContent=`ETAPA ${J.etapa}/4 · ${PILAR_NOMES[J.etapa]}`;
  card.innerHTML=`<div class="card-header"><span class="card-pilar">${PILAR_NOMES[J.etapa]}</span><span class="card-num">Pergunta ${posDoIndice(J.idx)} de ${PILAR_TOTAL[J.etapa]}</span></div><h3 class="card-txt">${q.txt}</h3><div class="card-options">${ops.map(o=>`<label class="${J.ans[q.id]===o.orig?'sel':''}"><input type="radio" name="q" value="${o.orig}" ${J.ans[q.id]===o.orig?'checked':''}/> ${o.texto}</label>`).join('')}</div><div class="card-nav"><button class="btn-ghost dark" id="btnVoltar">Voltar</button><button class="btn-primary" id="btnProximo">Próxima</button></div>`;
- $$('#gameCard input').forEach(r=>r.onchange=()=>{J.ans[q.id]=parseInt(r.value);$$('#gameCard label').forEach(l=>l.classList.remove('sel'));r.closest('label').classList.add('sel');atualizarSidebar();salvarProgresso()});
+ $$('#gameCard input').forEach(r=>r.onchange=()=>{responderAtual(parseInt(r.value));$$('#gameCard label').forEach(l=>l.classList.remove('sel'));r.closest('label').classList.add('sel')});
  $('#btnVoltar').onclick=()=>{if(J.idx>0){J.idx--;J.etapa=etapaDoIndice(J.idx);renderJogo();salvarProgresso()}};
- $('#btnProximo').onclick=()=>{if(J.ans[q.id]===undefined){toast('Responda antes de andar');return}animar(()=>{const f=FASES[J.etapa-1];J.idx++;if(J.idx>=J.perguntas.length){J.finished=true;salvarProgresso(true);renderJogo();return}if(J.idx>=f.fim){toast('Etapa concluída! Próxima liberada.');salvarProgresso();renderFases();return}J.etapa=etapaDoIndice(J.idx);renderJogo();salvarProgresso()})};
+  $('#btnProximo').onclick=proximaPergunta;
 }
 document.addEventListener('click',e=>{
  const card=e.target.closest('[data-fase]');if(card&&card.dataset.fase){iniciarFase(parseInt(card.dataset.fase));return}
