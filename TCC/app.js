@@ -57,7 +57,7 @@ function iniciarFase(n){const f=FASES[n-1];J.idx=f.inicio;J.etapa=f.n;J.finished
 function montarOrdem(){J.ordem={};for(const q of J.perguntas){const n=q.tipo==='pref'?q.opts.length:(q.tipo==='multi'?q.opts.length/2:5);J.ordem[q.id]=[...Array(n).keys()].sort(()=>Math.random()-.5)}}
 async function prepararJogo(){montarPerguntas();let p=null;if(me()){try{p=apiOnline?await api('/api/progresso'):DB.read('px_progresso',null)}catch(e){p=null}}
  if(p&&p.respostas)J.ans=p.respostas;J.finished=false;if(!Object.keys(J.ordem).length)montarOrdem();renderFases()}
-function opcoesDe(q){const ord=J.ordem[q.id]||[...Array(q.tipo==='pref'?q.opts.length:(q.tipo==='multi'?q.opts.length/2:5)).keys()];
+function opcoesDe(q){const ord=[...Array(q.tipo==='pref'?q.opts.length:(q.tipo==='multi'?q.opts.length/2:5)).keys()];
  return ord.map((orig,i)=>{if(q.tipo==='pref')return{orig,texto:q.opts[orig]};if(q.tipo==='multi')return{orig,texto:q.opts[orig*2]};const esc=J.etapa===1?ESC_1:ESC_2;return{orig,texto:`${orig} — ${esc[orig]}`}})}
 async function salvarProgresso(f=false){if(!me())return;const b={idx:J.idx,etapa:J.etapa,respostas:J.ans,finalizado:f};try{if(apiOnline)await api('/api/progresso',{method:'PUT',body:JSON.stringify(b)});else DB.write('px_progresso',b)}catch(e){DB.write('px_progresso',b)}}
 function atualizarSidebar(){
