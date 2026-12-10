@@ -231,6 +231,6 @@ function initHelp(){const f=$('#helpFab'),p=$('#helpPanel');if(!f||!p)return;f.o
  $('#helpSug').innerHTML='<button type="button" id="helpToggle">Sugestões −</button>'+HELP_SUG.map(s=>`<button type="button" class="sug-item">${s}</button>`).join('');$('#helpToggle').onclick=()=>{const hide=!$('#helpSug').classList.contains('recolhido');$('#helpSug').classList.toggle('recolhido',hide);$('#helpToggle').textContent=hide?'Sugestões +':'Sugestões −'};$$('.sug-item').forEach(b=>b.onclick=()=>{$('#helpText').value=b.textContent;$('#helpForm').requestSubmit()});
  add('Olá! Sou o ajudante do Projeto X. Pergunte sobre o cálculo, as áreas, os simulados ou me diga o que você gosta de fazer.','bot');setTimeout(()=>f.classList.add('pulso'),2500)}
 function add(t,c){const d=document.createElement('div');d.className='help-msg '+c;d.textContent=t;$('#helpMsgs').append(d);$('#helpMsgs').scrollTop=$('#helpMsgs').scrollHeight}
-document.addEventListener('click',e=>{if(e.target.id==='btnPrint')window.print();if(e.target.id==='btnExport'){const r=DB.read('px_lastResult',null);if(!r)return toast('Sem resultado');const b=new Blob([JSON.stringify(r,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='projeto-x-resultado.json';a.click()}});
+document.addEventListener('click',e=>{if(e.target.id==='btnPrint')window.print()});
 
 (async function(){await health();if(token){try{if(apiOnline)apiOnlineUser=await api('/api/auth/me')}catch(e){}}renderAreasPreview();initHelp();go('inicio')})();
