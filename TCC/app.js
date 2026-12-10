@@ -60,7 +60,8 @@ async function prepararJogo(){montarPerguntas();let p=null;if(me()){try{p=apiOnl
 function opcoesDe(q){const ord=J.ordem[q.id]||[...Array(q.tipo==='pref'?q.opts.length:(q.tipo==='multi'?q.opts.length/2:5)).keys()];
  return ord.map((orig,i)=>{if(q.tipo==='pref')return{orig,texto:q.opts[orig]};if(q.tipo==='multi')return{orig,texto:q.opts[orig*2]};const esc=J.etapa===1?ESC_1:ESC_2;return{orig,texto:`${orig} — ${esc[orig]}`}})}
 async function salvarProgresso(f=false){if(!me())return;const b={idx:J.idx,etapa:J.etapa,respostas:J.ans,finalizado:f};try{if(apiOnline)await api('/api/progresso',{method:'PUT',body:JSON.stringify(b)});else DB.write('px_progresso',b)}catch(e){DB.write('px_progresso',b)}}
-function animar(cb){const c=$('#gameCharacter'),d=$$('.path-dot'),alvo=d[Math.min(J.idx+1,d.length-1)];c.classList.add('walking');if(alvo)c.style.left=alvo.offsetLeft+'px';setTimeout(()=>{c.classList.remove('walking');cb()},650)}
+function posicaoBarra(i){return Math.round((i/Math.max(1,J.perguntas.length-1))*100)}
+function animar(cb){const c=$('#gameCharacter');c.classList.add('walking');c.style.left=posicaoBarra(J.idx+1)+'%';setTimeout(()=>{c.classList.remove('walking');cb()},650)}
 function atualizarSidebar(){
  const resp=J.perguntas.filter(q=>J.ans[q.id]!==undefined).length;
  const pct=Math.round((resp/J.perguntas.length)*100);
@@ -79,8 +80,8 @@ function renderJogo(){
  if($('#btnProximoTopo'))$('#btnProximoTopo').textContent='Próxima pergunta';
  $('#gameEtapa').textContent=J.finished?J.perguntas.length:J.idx+1;$('#gameTotal').textContent=J.perguntas.length;$('#gamePilar').textContent=PILAR_NOMES[J.etapa]||'';
  $('#gameProgress').style.width=J.finished?'100%':Math.round((J.idx/J.perguntas.length)*100)+'%';
- const pts=$('#pathPoints');pts.innerHTML='';for(let i=0;i<J.perguntas.length;i++){const d=document.createElement('div');d.className='path-dot'+(i<J.idx?'done':i===J.idx?'active':'');pts.append(d)}
- const c=$('#gameCharacter'),d=$$('.path-dot');if(d[J.idx]){c.style.transition='none';c.style.left=d[J.idx].offsetLeft+'px';c.style.top='-52px'}
+  const pctBarra=Math.round((J.idx/J.perguntas.length)*100);$('#pathBarraFill').style.width=pctBarra+'%';
+  const c=$('#gameCharacter');c.style.transition='none';c.style.left=posicaoBarra(J.idx)+'%';c.style.top='-52px'
  const card=$('#gameCard');
  if(J.finished){card.innerHTML=`<div class="card-header"><span class="card-pilar">Concluído</span></div><div class="card-txt">Você respondeu todas as etapas.</div><div class="card-nav"><button class="btn-primary" id="btnFinalizarJogo">Ver meu resultado</button></div>`;const finalizar=async()=>{const r=calc();await salvarResultado(r);exibirResultado(r)};$('#btnFinalizarJogo').onclick=finalizar;$('#btnProximoTopo').textContent='Ver meu resultado';$('#btnProximoTopo').onclick=finalizar;$('#btnVoltarTopo').hidden=true;return}
  const q=J.perguntas[J.idx],ops=opcoesDe(q);
