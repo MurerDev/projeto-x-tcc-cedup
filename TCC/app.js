@@ -61,7 +61,20 @@ function opcoesDe(q){const ord=J.ordem[q.id]||[...Array(q.tipo==='pref'?q.opts.l
  return ord.map((orig,i)=>{if(q.tipo==='pref')return{orig,texto:q.opts[orig]};if(q.tipo==='multi')return{orig,texto:q.opts[orig*2]};const esc=J.etapa===1?ESC_1:ESC_2;return{orig,texto:`${orig} — ${esc[orig]}`}})}
 async function salvarProgresso(f=false){if(!me())return;const b={idx:J.idx,etapa:J.etapa,respostas:J.ans,finalizado:f};try{if(apiOnline)await api('/api/progresso',{method:'PUT',body:JSON.stringify(b)});else DB.write('px_progresso',b)}catch(e){DB.write('px_progresso',b)}}
 function animar(cb){const c=$('#gameCharacter'),d=$$('.path-dot'),alvo=d[Math.min(J.idx+1,d.length-1)];c.classList.add('walking');if(alvo)c.style.left=alvo.offsetLeft+'px';setTimeout(()=>{c.classList.remove('walking');cb()},650)}
+function atualizarSidebar(){
+ const resp=J.perguntas.filter(q=>J.ans[q.id]!==undefined).length;
+ const pct=Math.round((resp/J.perguntas.length)*100);
+ const el=$('#sidebarEtapas');if(!el)return;
+ el.innerHTML=FASES.map(f=>{
+  const concl=faseConcluida(f), atual=f.n===J.etapa&&!J.finished, futura=!concl&&!atual;
+  return `<div class="sidebar-etapa ${concl?'concluida':''} ${atual?'atual':''} ${futura?'futura':''}"><span class="marca">${concl?'✓':f.n}</span><span>${f.nome}</span></div>`;
+ }).join('');
+ $('#sidebarPct').textContent=pct+'%';
+ $('#sidebarBarra').style.width=pct+'%';
+ $('#sidebarInfo').textContent=resp+' de '+J.perguntas.length+' perguntas respondidas';
+}
 function renderJogo(){
+ atualizarSidebar();
  if($('#btnVoltarTopo'))$('#btnVoltarTopo').hidden=false;
  if($('#btnProximoTopo'))$('#btnProximoTopo').textContent='Próxima pergunta';
  $('#gameEtapa').textContent=J.finished?J.perguntas.length:J.idx+1;$('#gameTotal').textContent=J.perguntas.length;$('#gamePilar').textContent=PILAR_NOMES[J.etapa]||'';
@@ -73,7 +86,7 @@ function renderJogo(){
  const q=J.perguntas[J.idx],ops=opcoesDe(q);
  $('#quizStatus').textContent=`ETAPA ${J.etapa}/4 · ${PILAR_NOMES[J.etapa]}`;
  card.innerHTML=`<div class="card-header"><span class="card-pilar">${PILAR_NOMES[J.etapa]}</span><span class="card-num">Pergunta ${posDoIndice(J.idx)} de ${PILAR_TOTAL[J.etapa]}</span></div><h3 class="card-txt">${q.txt}</h3><div class="card-options">${ops.map(o=>`<label class="${J.ans[q.id]===o.orig?'sel':''}"><input type="radio" name="q" value="${o.orig}" ${J.ans[q.id]===o.orig?'checked':''}/> ${o.texto}</label>`).join('')}</div><div class="card-nav"><button class="btn-ghost dark" id="btnVoltar">Voltar</button><button class="btn-primary" id="btnProximo">Próxima</button></div>`;
- $$('#gameCard input').forEach(r=>r.onchange=()=>{J.ans[q.id]=parseInt(r.value);$$('#gameCard label').forEach(l=>l.classList.remove('sel'));r.closest('label').classList.add('sel');salvarProgresso()});
+ $$('#gameCard input').forEach(r=>r.onchange=()=>{J.ans[q.id]=parseInt(r.value);$$('#gameCard label').forEach(l=>l.classList.remove('sel'));r.closest('label').classList.add('sel');atualizarSidebar();salvarProgresso()});
  $('#btnVoltar').onclick=()=>{if(J.idx>0){J.idx--;J.etapa=etapaDoIndice(J.idx);renderJogo();salvarProgresso()}};
  $('#btnProximo').onclick=()=>{if(J.ans[q.id]===undefined){toast('Responda antes de andar');return}animar(()=>{const f=FASES[J.etapa-1];J.idx++;if(J.idx>=J.perguntas.length){J.finished=true;salvarProgresso(true);renderJogo();return}if(J.idx>=f.fim){toast('Etapa concluída! Próxima liberada.');salvarProgresso();renderFases();return}J.etapa=etapaDoIndice(J.idx);renderJogo();salvarProgresso()})};
 }
@@ -135,7 +148,7 @@ async function finishSim(){const sim=SIMULADOS[S.key];let ac=0;const det=sim.que
  if(me()){try{if(apiOnline)await api('/api/simulado',{method:'POST',body:JSON.stringify({modulo:S.key,acertos:ac,total:sim.questoes.length})});else{const a=DB.read('px_sims',[]);a.unshift({data:registro.data,mod:S.key,acertos:ac,total:sim.questoes.length,pct});DB.write('px_sims',a.slice(0,5))}}catch(e){$('#simFooter').hidden=true;montarGabarito(sim,S.ans,ac,pct)}
  $('#simFooter').hidden=true;montarGabarito(sim,S.ans,ac,pct)}}
 function montarGabarito(sim,ans,ac,pct){$('#simBarra').style.width='100%';$('#simContador').textContent='Simulado concluído';$('#simAcertos').textContent=ac;
- $('#simBox').innerHTML=`<div class="panel gabarito-resumo"><h3>Você acertou ${ac} de ${sim.questoes.length} — ${pct}%</h3><p>${pct>=70?'Bom resultado. Revise as questões que errou.':pct>=40?'Leia as explicações e tente de novo.':'Releia o material e refaça quando quiser.'}</p><div class="row2"><button class="btn-ghost dark" onclick="renderSimList()">Voltar aos simulados</button><button class="btn-primary" id="btnRefazer">Refazer simulado</button></div></div>`+sim.questoes.map((q,i)=>{const g=ans[i],pul=g===-1,ok=g===q.c;return `<div class="q gabarito-q ${pul?'pulada':ok?'correct':'wrong'}"><div class="gabarito-head"><span class="gabarito-num">${i+1}</span><span class="gabarito-status">${pul?'Pulada':ok?'Acerto':'Erro'}</span></div><h4>${q.q}</h4><div class="gabarito-linha"><b>Você marcou:</b> ${pul?'— não respondeu':q.o[g]??'—'}</div><div class="gabarito-linha"><b>Resposta correta:</b> ${q.o[q.c]}</div><div class="gabarito-linha"><b>Explicação:</b> ${q.e}</div></div>`}).join('');
+ $('#simBox').innerHTML=`<div class="panel gabarito-resumo"><h3>Você acertou ${ac} de ${sim.questoes.length} — ${pct}%</h3><p>${pct>=70?'Bom resultado. Revise as questões que errou.':pct>=40?'Leia as explicações e tente de novo.':'Releia o material e refaça quando quiser.'}</p><div class="row2"><button class="btn-ghost dark" onclick="renderSimList()">Voltar aos simulados</button><button class="btn-primary" id="btnRefazer">Refazer simulado</button></div></div>`+sim.questoes.map((q,i)=>{const g=ans[i],pul=g===-1,ok=g===q.c;return `<div class="q gabarito-q ${pul?'pulada':ok?'correct':'wrong'}"><div class="gabarito-head"><span class="gabarito-num">${i+1}</span><span class="gabarito-status">${pul?'Pulada':ok?'Acerto':'Erro'}</span></div><h4>${q.q}</h4><div class="gabarito-linha"><b>Você marcou:</b> ${pul?'— não respondeu':('ABCD'[g]+') '+q.o[g])??'—'}</div><div class="gabarito-linha"><b>Resposta correta:</b> ${'ABCD'[q.c]}+') '+q.o[q.c]}</div><div class="gabarito-linha"><b>Explicação:</b> ${q.e}</div></div>`}).join('');
  const b=$('#btnRefazer');if(b)b.onclick=()=>startSim(S.key,true)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-sim]'))startSim(e.target.closest('[data-sim]').dataset.sim);
  if(e.target.id==='simProximaTopo'){const b=$('#simNext');if(b)b.click()}

@@ -54,13 +54,25 @@
  <div class="sec-head"><h2>Etapas do questionário</h2><p id="quizStatus">PROGRESSO SALVO</p></div>
  <div class="row2" style="justify-content:flex-end"><button class="btn-ghost dark" id="btnNovoQuestionario">Começar um novo questionário</button></div>
  <div id="fasesBox" class="fases-grid"></div>
- <div id="jogoArea" hidden>
-  <div class="game-header"><div class="progress-wrap"><div class="progress-track"></div><div class="progress-fill" id="gameProgress"></div></div><div class="game-stats"><span id="gameEtapa">1</span> / <span id="gameTotal">34</span><span class="sep">•</span><span id="gamePilar">Interesses</span></div></div>
+  <div id="jogoArea" hidden>
+   <div class="jogo-layout">
+    <aside class="jogo-sidebar">
+     <div class="sidebar-titulo">SEU PROGRESSO</div>
+     <div id="sidebarEtapas" class="sidebar-etapas"></div>
+     <div class="sidebar-progresso">
+      <div><span>Conclu&iacute;do</span><strong id="sidebarPct">0%</strong></div>
+      <div class="bar"><i id="sidebarBarra" style="width:0"></i></div>
+      <small id="sidebarInfo">0 de 34 perguntas respondidas</small>
+     </div>
+    </aside>
+    <div class="jogo-conteudo">  <div class="game-header"><div class="progress-wrap"><div class="progress-track"></div><div class="progress-fill" id="gameProgress"></div></div><div class="game-stats"><span id="gameEtapa">1</span> / <span id="gameTotal">34</span><span class="sep">•</span><span id="gamePilar">Interesses</span></div></div>
   <div class="game-board"><div class="game-path"><div class="path-line"></div><div id="pathPoints"></div></div><div class="game-character" id="gameCharacter">🧑‍🎓</div><div class="game-card" id="gameCard"></div></div>
   <div class="game-footer no-print"><button class="btn-ghost" id="btnVoltarFases">Voltar às etapas</button><button class="btn-primary" id="btnProximoTopo">Próxima pergunta</button></div>
   <button class="btn-ghost dark" id="btnVoltarTopo" style="display:block;margin:8px auto 0">Voltar uma pergunta</button>
   <p class="form-hint">O progresso salva sozinho. Pode sair e voltar depois.</p>
- </div>
+    </div>
+   </div>
+  </div>
 </div></section>
 
 <!-- RESULTADO -->
