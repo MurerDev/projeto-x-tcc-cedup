@@ -188,8 +188,8 @@ code{background:#eef6ff;border:1px solid var(--line);border-radius:6px;padding:1
 .game-stats .sep{color:var(--muted)}
 .game-board{display:flex;gap:22px;align-items:center;background:#fff;border:1.5px solid var(--navy);border-radius:20px;padding:24px;box-shadow:var(--glow);position:relative;flex-wrap:wrap}
 .game-path{flex:1;min-width:240px;position:relative;height:90px;display:flex;align-items:center}
-.path-line{position:absolute;left:0;right:0;top:50%;height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
-.path-barra{position:relative;display:block;width:100%;height:10px;z-index:1}
+.path-line{display:none}
+.path-barra{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;z-index:1}
 .path-barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--accent));border-radius:999px;transition:width .4s}
 .game-character{position:absolute;font-size:48px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.3));z-index:10;line-height:1;transform-origin:center bottom;animation:idle 2.2s ease-in-out infinite}
 .game-character.walking{animation:walk .35s linear infinite!important}
