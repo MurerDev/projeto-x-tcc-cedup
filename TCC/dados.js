@@ -118,6 +118,21 @@ saude:{titulo:"Simulado — Saúde (Apoio / Atendimento)",etapas:["Triagem","Ava
 ]}
 };
 
+/* Embaralha as alternativas de cada questao uma unica vez, de forma fixa,
+   para que a resposta correta nao fique sempre na mesma letra. O conteudo,
+   a explicacao e a logica de correcao (c) permanecem os mesmos. */
+(function(){let modulo=0;Object.values(SIMULADOS).forEach(sim=>{
+ modulo++;sim.questoes.forEach((q,i)=>{
+  const n=q.o.length, correta=q.c;
+  let seed=modulo*7919+(i+1)*104729;
+  const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
+  const ordem=[...Array(n).keys()];
+  for(let k=n-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[ordem[k],ordem[j]]=[ordem[j],ordem[k]]}
+  q.o=ordem.map(k=>q.o[k]);
+  q.c=ordem.indexOf(correta);
+ });
+})})();
+
 /* Materiais de apoio ampliados */
 const MATERIAIS = {
 curriculo:{titulo:"Currículo — passo a passo",itens:[
