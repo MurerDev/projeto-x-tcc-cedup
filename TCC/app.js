@@ -11,7 +11,7 @@ async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new Text
 const me=()=>apiOnline?apiOnlineUser:(users.find(u=>u.usernameLower===(session?.usernameLower||''))||null);
 async function login(u,p){if(apiOnline){const j=await api('/api/auth/login',{method:'POST',body:JSON.stringify({username:u,senha:p})});token=j.token;localStorage.setItem('px_token',token);apiOnlineUser=j.usuario;return j.usuario}const f=users.find(x=>x.usernameLower===u.toLowerCase());if(!f||f.passHash!==await hash(p))throw new Error('Usuário ou senha inválidos');session={usernameLower:f.usernameLower};DB.write('px_session',session);return f}
 async function cadastrar(n,u,p,idade,cidade){if(apiOnline){const j=await api('/api/auth/cadastrar',{method:'POST',body:JSON.stringify({nome:n,username:u,senha:p,idade,cidade})});token=j.token;localStorage.setItem('px_token',token);apiOnlineUser=j.usuario;return j.usuario}if(users.some(x=>x.usernameLower===u.toLowerCase()))throw new Error('Username em uso');const usr={nome:n,username:u,usernameLower:u.toLowerCase(),passHash:await hash(p),idade,cidade};users.push(usr);DB.write('px_users',users);session={usernameLower:usr.usernameLower};DB.write('px_session',session);return usr}
-async function logout(){try{if(apiOnline)await api('/api/auth/logout',{method:'POST'})}catch{}token='';localStorage.removeItem('px_token');apiOnlineUser=null;session=null;DB.write('px_session',null)}
+async function logout(){if(apiOnline)api('/api/auth/logout',{method:'POST'}).catch(()=>{});token='';localStorage.removeItem('px_token');apiOnlineUser=null;session=null;DB.write('px_session',null)}
 
 /* ---------- Navegação ---------- */
 function go(view){$$('.view').forEach(v=>v.classList.toggle('active',v.dataset.view===view));$$('#menu a').forEach(a=>a.classList.toggle('active',a.dataset.go===view));$('#menu').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});
@@ -196,7 +196,7 @@ function renderConta(){const m=me();if(!m){$('#contaSub').textContent='ENTRAR OU
  <div class="row2"><button class="btn-ghost dark" id="btnOut">Sair da conta</button><button class="btn-ghost dark" id="btnDel" style="color:#A83A2E">Excluir conta</button></div>
  <p class="form-hint">Excluir apaga tudo, sem retenção.</p>`;
  $('#btnOut').onclick=async()=>{await logout();toast('Sessão encerrada');go('inicio')};
- $('#btnDel').onclick=async()=>{if(!confirm('Excluir conta e todos os dados?'))return;try{if(apiOnline)await api('/api/conta',{method:'DELETE'})}catch{}await logout();toast('Conta excluída');go('inicio')};
+ $('#btnDel').onclick=async()=>{if(!confirm('Excluir conta e todos os dados?'))return;const usuario=me();if(usuario){users=users.filter(u=>u.usernameLower!==usuario.usernameLower);DB.write('px_users',users);DB.write('px_progresso',null);DB.write('px_results',[]);DB.write('px_sims',[]);['generico','tec','saude'].forEach(k=>localStorage.removeItem('px_sim_last_'+k));localStorage.removeItem('px_lastResult')}if(apiOnline)api('/api/conta',{method:'DELETE'}).catch(()=>{});await logout();toast('Conta excluída');go('inicio')};
  $('#btnZerar').onclick=async()=>{try{if(apiOnline)await api('/api/progresso/limpar',{method:'POST'})}catch{}DB.write('px_progresso',null);toast('Progresso zerado')};
 }
 
