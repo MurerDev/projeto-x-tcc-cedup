@@ -237,7 +237,8 @@ code{background:#eef6ff;border:1px solid var(--line);border-radius:6px;padding:1
 /* resultado */
 .report{border:1.5px solid var(--navy);background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--glow)}
 .report-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f7fbff;flex-wrap:wrap}
-.res-card{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:12px;margin:8px 0}
+.res-card{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px;margin:8px 0}
+.res-card .btn-primary,.res-card .btn-ghost{white-space:nowrap;text-align:center;display:inline-flex;align-items:center;justify-content:center;line-height:1.2;padding:11px 16px;min-height:42px}
 .res-rank{font-size:1.4rem;font-weight:900;color:#9db4cc}
 .res-card .bar{background:#eaf2fd;border:1px solid var(--line)}
 .pct{font-weight:900;color:var(--blue-dark)}
@@ -345,7 +346,7 @@ select{padding:9px;border:1.5px solid var(--line);border-radius:10px;flex:1}
 @media(max-width:620px){.help-panel{right:8px;bottom:86px;width:calc(100vw - 16px);height:60vh}}
 @media print{.help-fab,.help-panel{display:none!important}}
 @media(max-width:1020px){.hero-inner,.pillars-grid{grid-template-columns:1fr}.areas-grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.menu{display:none}.hamburger{display:block}.menu.open{display:flex;position:absolute;top:64px;left:0;right:0;background:var(--navy);flex-direction:column;padding:12px 20px;border-top:1px solid #16295e}.hero h1{font-size:2rem}.footer-inner{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.pillars-grid,.areas-grid,.row2,.row3,.steps{grid-template-columns:1fr}.hero h1{font-size:1.7rem}.res-card{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr}}
+@media(max-width:620px){.pillars-grid,.areas-grid,.row2,.row3,.steps{grid-template-columns:1fr}.hero h1{font-size:1.7rem}.res-card{grid-template-columns:1fr auto}.res-card .btn-primary,.res-card .btn-ghost{grid-column:1/-1;width:100%}.footer-inner{grid-template-columns:1fr}}
 @media print{.topline,.topbar,.hero-cta,.quiz-nav,.game-footer,.no-print{display:none!important}body{background:#fff}body::before{display:none}}
 body.large{font-size:18px}body.contrast{filter:contrast(1.25)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
